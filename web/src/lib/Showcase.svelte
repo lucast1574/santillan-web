@@ -32,7 +32,7 @@
     if (!viewport) return;
     const root = viewport;
     const reduced = prefersReducedMotion.current;
-    const motion = AutoScroll({ speed: 2.2, startDelay: 0, playOnInit: false });
+    const motion = AutoScroll({ speed: 2, startDelay: 0, playOnInit: false });
     const api = EmblaCarousel(root, { loop: true, align: 'start', duration: reduced ? 0 : 22 }, reduced ? [] : [motion]);
     let inView = false;
 
