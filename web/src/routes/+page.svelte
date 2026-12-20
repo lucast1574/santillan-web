@@ -22,27 +22,27 @@
   <Showcase />
   <div class="shell pt-16 md:pt-24">
   <section id="servicios" class="grid gap-8 pb-16 md:grid-cols-[.8fr_1.2fr] md:gap-14 md:pb-24">
-    <div class="grid content-start gap-3">
+    <div class="scroll-in grid content-start gap-3">
       <p class="eyebrow">Servicios</p>
       <h2 class="display max-w-[16ch] text-5xl lg:text-6xl">¿Qué necesitas construir?</h2>
     </div>
     <dl class="grid gap-4">
-      <div class="grid gap-2 border-b border-line pb-4 sm:grid-cols-[.8fr_1.2fr] sm:gap-6">
+      <div class="scroll-in grid gap-2 border-b border-line pb-4 sm:grid-cols-[.8fr_1.2fr] sm:gap-6">
         <dt class="text-lg font-semibold">Aplicaciones móviles</dt>
         <dd class="text-copy">Valida tu idea con una primera versión para iOS y Android.</dd>
       </div>
-      <div class="grid gap-2 border-b border-line pb-4 sm:grid-cols-[.8fr_1.2fr] sm:gap-6">
+      <div class="scroll-in grid gap-2 border-b border-line pb-4 sm:grid-cols-[.8fr_1.2fr] sm:gap-6">
         <dt class="text-lg font-semibold">Plataformas web</dt>
         <dd class="text-copy">Dale a tus clientes un espacio para contratar, gestionar o seguir lo que necesitan.</dd>
       </div>
-      <div class="grid gap-2 border-b border-line pb-4 sm:grid-cols-[.8fr_1.2fr] sm:gap-6">
+      <div class="scroll-in grid gap-2 border-b border-line pb-4 sm:grid-cols-[.8fr_1.2fr] sm:gap-6">
         <dt class="text-lg font-semibold">Herramientas internas</dt>
         <dd class="text-copy">Reúne en un solo flujo el trabajo que hoy pasa por planillas y mensajes.</dd>
       </div>
     </dl>
   </section>
 
-  <section class="mb-12 grid items-center gap-6 rounded-[14px] bg-tint p-6 sm:p-10 md:mb-16 md:grid-cols-[1fr_auto] lg:p-12">
+  <section class="scroll-in mb-12 grid items-center gap-6 rounded-[14px] bg-tint p-6 sm:p-10 md:mb-16 md:grid-cols-[1fr_auto] lg:p-12">
     <div class="grid gap-3">
       <h2 class="display text-5xl">Hablemos de tu proyecto</h2>
       <p class="copy">Cuéntanos qué quieres resolver y consulta su avance desde tu panel.</p>

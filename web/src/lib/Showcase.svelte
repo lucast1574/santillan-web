@@ -1,4 +1,6 @@
 <script>
+  import { flip } from 'svelte/animate';
+  import { prefersReducedMotion } from 'svelte/motion';
   import projects from './work.json';
   import Arrow from './Arrow.svelte';
 
@@ -42,7 +44,7 @@
     </div>
   </div>
   {#if expanded}
-    <div class="mb-6 flex flex-wrap gap-2">
+    <div class="cascade mb-6 flex flex-wrap gap-2">
       {#each categories as kind}
         <button class="filter" aria-pressed={kind === category} onclick={() => category = kind}>{kind}</button>
       {/each}
@@ -50,8 +52,8 @@
   {/if}
   <div class={["gallery", { expanded }]} bind:this={gallery} onscroll={measure} bind:clientWidth={() => null, () => gallery && measure()}>
     {#each visible as item, i (item.slug)}
-      <a class="work" href={'/proyectos/' + item.slug + '/'}>
-        <div class="preview">
+      <a animate:flip={{ duration: prefersReducedMotion.current ? 0 : 360 }} class="work" href={'/proyectos/' + item.slug + '/'}>
+        <div class="preview scroll-in">
           <img class={item.slug === 'leasy-ops' ? 'road' : ''} src={item.image} alt="" loading={i < 4 ? 'eager' : 'lazy'} />
         </div>
         <h3 class="mt-4 flex items-center gap-2 text-xl font-medium">{item.name} <Arrow /></h3>
@@ -99,6 +101,10 @@
     img { transition: transform .6s ease-out; }
     .work:is(:hover,:focus-visible) img { transform: scale(1.05); }
     .work { animation: appear .45s ease-out; }
+    .work h3 { transition: color .2s; }
+    .work h3 :global(svg) { transition: translate .25s; }
+    .work:is(:hover,:focus-visible) h3 { color:var(--color-mint); }
+    .work:is(:hover,:focus-visible) h3 :global(svg) { translate:5px 0; }
     @keyframes appear { from { opacity: 0; transform: translateY(16px); } }
   }
 </style>

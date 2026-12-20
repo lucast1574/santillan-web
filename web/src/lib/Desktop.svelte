@@ -81,7 +81,7 @@
   {#key active}
     <div class="reveal grid gap-5 p-5 sm:p-8">
       {#if active === 'Proyectos'}
-        <div class="grid gap-2 sm:grid-cols-2">
+        <div class="cascade grid gap-2 sm:grid-cols-2">
           {#each projects as item}
             <a class="flex min-h-12 items-center gap-3 rounded-lg px-3 hover:bg-tint focus-visible:bg-tint" href={'/proyectos/' + item.slug + '/'}>
               <FolderOpen size={20} class="text-mint" />{item.name}<ArrowRight class="ml-auto" size={16} />
@@ -150,6 +150,12 @@
     .intro div, .dock button:nth-child(3) { animation-delay:.24s; }
     .dock button:nth-child(4) { animation-delay:.36s; }
     .dock button:nth-child(5) { animation-delay:.48s; }
+    h1 span { display:inline-block; animation:write .85s .2s cubic-bezier(.22,.68,.25,1) backwards; }
+    @keyframes write { from { clip-path:inset(-10% 100% -15% 0); } to { clip-path:inset(-10% 0 -15% 0); } }
+    .bar button { transition:rotate .25s, background-color .2s; }
+    .bar button:hover { rotate:90deg; }
+    dialog[open]::backdrop { animation:dim .32s ease-out; }
+    @keyframes dim { from { opacity:0; } }
     .dock span { transition:transform .35s cubic-bezier(.2,.85,.2,1.3); }
     .dock button:is(:hover,:focus-visible) span { transform:translateY(-12px) scale(1.22); }
     .dock button:has(+ button:hover) span, .dock button:hover + button span { transform:translateY(-5px) scale(1.08); }

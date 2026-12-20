@@ -58,7 +58,7 @@
 </svelte:head>
 <div class="bg-[#101d2c] text-paper"><PortalHeader {account} current="account" /></div>
 <main id="contenido" class="shell py-8 md:py-12">
-  <div class="mx-auto grid max-w-xl gap-6">
+  <div class="cascade mx-auto grid max-w-xl gap-6">
     <h1 class="display text-5xl">Mi cuenta</h1>
     {#if error}<p class="error" role="alert">{error}</p>{/if}
     {#if success}<p class="notice" role="status">{success}</p>{/if}

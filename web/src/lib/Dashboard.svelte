@@ -92,7 +92,7 @@
   <PortalHeader {account} />
   <div class="shell py-10 md:py-14">
     <header class="flex flex-wrap items-end justify-between gap-4">
-      <div class="grid gap-2">
+      <div class="cascade grid gap-2">
         <p class="text-sm font-semibold text-[#77f3ce]">{admin ? 'Administración' : 'Portal de clientes'}</p>
         <h1 class="display text-5xl sm:text-6xl">{admin ? 'Solicitudes' : 'Mis proyectos'}</h1>
         <p class="max-w-[42ch] text-[#e4f0fa]">{admin ? 'Revisa lo que llega y comparte el avance con cada cliente.' : 'Consulta tus solicitudes y la última actualización de cada proyecto.'}</p>
@@ -136,7 +136,7 @@
       </div>
     {:else if projects.length}
       <div class="grid items-start gap-6 lg:grid-cols-[minmax(260px,1fr)_2fr]">
-        <nav class="flex gap-2 overflow-x-auto lg:grid lg:max-h-[65vh] lg:overflow-y-auto" aria-label="Elegir proyecto">
+        <nav class="cascade flex gap-2 overflow-x-auto lg:grid lg:max-h-[65vh] lg:overflow-y-auto" aria-label="Elegir proyecto">
           {#each projects as project (project.id)}
             <button class="choice" aria-current={selected.id === project.id ? 'true' : undefined} onclick={() => { selectedId = project.id; success = ''; }}>
               <span class="block truncate font-semibold">{project.title}</span>

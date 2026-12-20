@@ -34,7 +34,7 @@
       context.globalAlpha = 1;
       const wave = context.createLinearGradient(0, -height * .28, 0, 0);
       wave.addColorStop(0, 'transparent');
-      wave.addColorStop(.76, '#4efcc434');
+      wave.addColorStop(.76, '#4efcc45c');
       wave.addColorStop(1, 'transparent');
       for (let x = 0; x < width; x += 3) {
         const u = x / width;
@@ -76,6 +76,8 @@
 
 <div bind:this={scene} class={['landscape', { compact }]} aria-hidden="true">
   <img src="/aurora.webp" alt="" fetchpriority="high" />
+  <div class="meteor"></div>
+  <div class="meteor late"></div>
   <canvas bind:this={canvas} width="1440" height={compact ? 400 : 840}></canvas>
 </div>
 
@@ -88,6 +90,17 @@
   }
   .compact::after { background:linear-gradient(90deg,#050c19e0,#050c1933),linear-gradient(#020919aa,transparent); }
   @media (prefers-reduced-motion:no-preference) {
+    .meteor {
+      position:absolute; top:4%; left:85%; width:clamp(80px,12vw,220px); height:2px;
+      background:linear-gradient(90deg,#f2ffff,#77f3ce80 24%,transparent);
+      rotate:-30deg; opacity:0; animation:shoot 9s linear infinite;
+    }
+    .late { left:60%; top:8%; animation-delay:4s; animation-duration:13s; }
+    @keyframes shoot {
+      2% { opacity:0; transform:translateX(0) scaleX(.1); }
+      5% { opacity:1; transform:translateX(-10vw); }
+      13%,100% { opacity:0; transform:translateX(-38vw) scaleX(.3); }
+    }
     img { animation:breathe 18s ease-in-out infinite alternate; translate:var(--x,0px) var(--y,0px); transition:translate 1.2s ease-out; }
     @keyframes breathe { from { transform:scale(1.035); } to { transform:scale(1.14) translateX(-2%); } }
   }

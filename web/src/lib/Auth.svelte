@@ -38,7 +38,7 @@
 <header class="shell py-4 text-ink"><Brand /></header>
 
 <main id="contenido" class="shell grid min-h-[72vh] items-center justify-items-start py-8">
-  <section class="w-full max-w-md rounded-xl border border-line bg-panel p-6 md:p-9">
+  <section class="cascade w-full max-w-md rounded-xl border border-line bg-panel p-6 md:p-9">
     <h1 class="display text-5xl">{signup ? 'Crea tu cuenta' : 'Accede a tu cuenta'}</h1>
     <p class="mt-3 text-copy">{signup ? 'Envía una solicitud y consulta cómo avanza.' : 'Revisa tus solicitudes y las novedades de tu proyecto.'}</p>
     <form method="post" onsubmit={submit} class="mt-6 grid gap-5">

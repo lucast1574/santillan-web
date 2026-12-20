@@ -108,7 +108,12 @@
   .reached { color: var(--color-mint); font-weight: 600; }
   .reached::before { background: currentColor; }
   @media (prefers-reduced-motion: no-preference) {
-    .reached::before { transform-origin: left; animation: fill .6s ease-out; }
+    .reached::before { transform-origin: left; animation: fill .35s ease-out backwards; }
+    .reached:nth-child(2)::before { animation-delay:.12s; }
+    .reached:nth-child(3)::before { animation-delay:.24s; }
+    .reached:nth-child(4)::before { animation-delay:.36s; }
+    summary svg { transition:rotate .25s; }
+    details[open] p { animation:reveal .3s ease-out; }
     @keyframes fill { from { transform: scaleX(0); } }
   }
 </style>
