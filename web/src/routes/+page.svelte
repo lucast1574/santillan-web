@@ -2,8 +2,16 @@
   import Brand from '#lib/Brand.svelte';
   import Arrow from '#lib/Arrow.svelte';
 
+  import Services from '#lib/Services.svelte';
+  import { Plus } from '@lucide/svelte';
   import Desktop from '#lib/Desktop.svelte';
   import Showcase from '#lib/Showcase.svelte';
+
+  const questions = [
+    ['¿Qué necesito para pedir una propuesta?', 'Cuéntanos quién usará el producto, qué tarea necesita resolver y cómo la hace hoy. Si ya tienes diseños o referencias, puedes incluir enlaces en la solicitud.'],
+    ['¿Pueden conectar las herramientas que ya uso?', 'Sí. Indica qué sistemas usas y qué datos deberían compartir. Con eso podemos revisar qué integraciones permiten sus APIs.'],
+    ['¿Dónde veo el avance?', 'Entra a tu cuenta y abre Mis proyectos. Al elegir una solicitud verás su estado, la última actualización del equipo y tu mensaje original.']
+  ];
 </script>
 
 <svelte:head>
@@ -21,25 +29,23 @@
   <Desktop />
   <Showcase />
   <div class="shell pt-16 md:pt-24">
-  <section id="servicios" class="grid gap-8 pb-16 md:grid-cols-[.8fr_1.2fr] md:gap-14 md:pb-24">
-    <div class="scroll-in grid content-start gap-3">
-      <p class="eyebrow">Servicios</p>
-      <h2 class="display max-w-[16ch] text-5xl lg:text-6xl">¿Qué necesitas construir?</h2>
+  <section id="servicios" class="mb-16 md:mb-24">
+    <Services />
+  </section>
+
+  <section class="mb-16 grid items-start gap-6 md:mb-24 md:grid-cols-[.8fr_1.2fr] md:gap-14">
+    <h2 class="display text-4xl lg:text-5xl">Antes de empezar</h2>
+    <div class="grid gap-4">
+      {#each questions as [question, answer]}
+        <details class="group border-b border-line pb-3">
+          <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-5 font-medium hover:text-mint sm:text-lg">
+            {question}
+            <Plus size={20} class="shrink-0 text-mint motion-safe:transition-transform group-open:rotate-45" />
+          </summary>
+          <p class="reveal py-3 leading-relaxed text-copy">{answer}</p>
+        </details>
+      {/each}
     </div>
-    <dl class="grid gap-4">
-      <div class="scroll-in grid gap-2 border-b border-line pb-4 sm:grid-cols-[.8fr_1.2fr] sm:gap-6">
-        <dt class="text-lg font-semibold">Aplicaciones móviles</dt>
-        <dd class="text-copy">Valida tu idea con una primera versión para iOS y Android.</dd>
-      </div>
-      <div class="scroll-in grid gap-2 border-b border-line pb-4 sm:grid-cols-[.8fr_1.2fr] sm:gap-6">
-        <dt class="text-lg font-semibold">Plataformas web</dt>
-        <dd class="text-copy">Dale a tus clientes un espacio para contratar, gestionar o seguir lo que necesitan.</dd>
-      </div>
-      <div class="scroll-in grid gap-2 border-b border-line pb-4 sm:grid-cols-[.8fr_1.2fr] sm:gap-6">
-        <dt class="text-lg font-semibold">Herramientas internas</dt>
-        <dd class="text-copy">Reúne en un solo flujo el trabajo que hoy pasa por planillas y mensajes.</dd>
-      </div>
-    </dl>
   </section>
 
   <section class="scroll-in mb-12 grid items-center gap-6 rounded-[14px] bg-tint p-6 sm:p-10 md:mb-16 md:grid-cols-[1fr_auto] lg:p-12">
