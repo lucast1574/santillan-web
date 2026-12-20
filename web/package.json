@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1"
+    "@lucide/svelte": "^1.94.0"
   },
   "imports": {
     "#lib/*": "./src/lib/*"

@@ -1,0 +1,108 @@
+[
+  {
+    "slug": "nexode",
+    "name": "Nexode",
+    "kind": "Plataformas",
+    "description": "Despliegues y agentes de IA desde la web y el móvil",
+    "image": "/proyectos/nexode.webp"
+  },
+  {
+    "slug": "harkai",
+    "name": "Harkai",
+    "kind": "Aplicaciones",
+    "description": "Reportes vecinales y alertas en el mapa",
+    "image": "/proyectos/harkai.webp"
+  },
+  {
+    "slug": "save-the-date",
+    "name": "Save the Date",
+    "kind": "Aplicaciones",
+    "description": "Invitaciones de boda y confirmaciones de asistencia",
+    "image": "/proyectos/save-the-date.webp"
+  },
+  {
+    "slug": "mapora",
+    "name": "Mapora",
+    "kind": "APIs",
+    "description": "Búsqueda de direcciones y mapas integrados",
+    "image": "/proyectos/mapora.webp"
+  },
+  {
+    "slug": "leasy-ops",
+    "name": "Leasy Ops",
+    "kind": "Aplicaciones",
+    "description": "Visitas de campo y supervisión de operaciones",
+    "image": "/proyectos/leasy-ops.webp"
+  },
+  {
+    "slug": "bespire",
+    "name": "Bespire",
+    "kind": "Plataformas",
+    "description": "Pedidos creativos y gestión de créditos",
+    "image": "/proyectos/bespire.webp"
+  },
+  {
+    "slug": "sheeplink",
+    "name": "SheepLink",
+    "kind": "Aplicaciones",
+    "description": "Equipos, turnos y asistencia para comunidades",
+    "image": "/proyectos/sheeplink.webp"
+  },
+  {
+    "slug": "the-date",
+    "name": "The Date",
+    "kind": "Aplicaciones",
+    "description": "Gestión de invitados para eventos",
+    "image": "/proyectos/the-date.webp"
+  },
+  {
+    "slug": "vidrios-veca",
+    "name": "Vidrios VECA",
+    "kind": "Sitios web",
+    "description": "Catálogo de servicios y proyectos de vidrio",
+    "image": "/proyectos/vidrios-veca.webp"
+  },
+  {
+    "slug": "vitruko",
+    "name": "Vitruko",
+    "kind": "APIs",
+    "description": "Datos de productos a partir de enlaces de tiendas",
+    "image": "/proyectos/vitruko.webp"
+  },
+  {
+    "slug": "api-sunat",
+    "name": "API SUNAT",
+    "kind": "APIs",
+    "description": "Facturación electrónica para empresas en Perú"
+  },
+  {
+    "slug": "umbral",
+    "name": "Umbral",
+    "kind": "Plataformas",
+    "description": "Cuotas de crédito ajustadas a las ventas de temporada"
+  },
+  {
+    "slug": "neurafunded",
+    "name": "NeuraFunded",
+    "kind": "Plataformas",
+    "description": "Evaluaciones de trading y panel de operaciones"
+  },
+  {
+    "slug": "contahub",
+    "name": "ContaHub",
+    "kind": "Plataformas",
+    "description": "Gestión de empresas para estudios contables"
+  },
+  {
+    "slug": "fundedhero",
+    "name": "FundedHero",
+    "kind": "Sitios web",
+    "description": "Comparador de cuentas de trading simulado"
+  },
+  {
+    "slug": "fundedhero-futures",
+    "name": "FundedHero Futures",
+    "kind": "Sitios web",
+    "description": "Selector de planes y reglas de evaluación"
+  }
+]

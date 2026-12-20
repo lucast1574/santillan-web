@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f7f4ec;
-  --color-panel: #fffdf7;
-  --color-ink: #25231f;
-  --color-copy: #554e44;
-  --color-muted: #6f6254;
-  --color-line: #dcd3c5;
-  --color-wine: #752d32;
-  --color-wine-dark: #552025;
-  --color-tint: #eee6da;
+  --color-paper: #080f18;
+  --color-panel: #101d2c;
+  --color-ink: #f2f7fc;
+  --color-copy: #c1d1df;
+  --color-muted: #9db1c3;
+  --color-line: #304358;
+  --color-mint: #77f3ce;
+  --color-mint-dark: #a2ffe5;
+  --color-tint: #1d3044;
   --font-sans: "DM Sans Variable", system-ui, sans-serif;
-  --font-display: "Newsreader Variable", Georgia, serif;
+  --font-display: "DM Sans Variable", system-ui, sans-serif;
 }
 
 @layer base {
@@ -26,23 +26,31 @@
   a:focus-visible, button:focus-visible, summary:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
   input:focus-visible, textarea:focus-visible { background: var(--color-tint); }
   input[type="radio"]:focus-visible + span { text-decoration: underline; text-underline-offset: 4px; }
-  ::selection { background: var(--color-wine); color: white; }
+  ::selection { background: var(--color-mint); color: var(--color-paper); }
 }
 
 @layer components {
   .shell { @apply mx-auto w-full max-w-[1280px] px-5 md:px-10 lg:px-14; }
   .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-2.5 text-xl font-semibold; }
   .skip { @apply absolute left-4 top-2 z-20 -translate-y-20 bg-ink px-4 py-2 text-paper focus:translate-y-0; }
-  .button { @apply inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-lg bg-wine px-5 py-2.5 text-center font-semibold text-white hover:bg-wine-dark focus-visible:bg-wine-dark; }
+  .button { @apply inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-lg bg-mint px-5 py-2.5 text-center font-semibold text-paper hover:bg-mint-dark focus-visible:bg-mint-dark; }
   .secondary { @apply bg-tint text-ink hover:bg-line focus-visible:bg-line; }
-  .text-link { @apply inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-wine hover:underline focus-visible:bg-tint; }
-  .eyebrow { @apply text-sm font-semibold text-wine; }
-  .display { @apply font-display font-normal leading-[.98] tracking-[-.033em]; }
+  .text-link { @apply inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-mint hover:underline focus-visible:bg-tint; }
+  .eyebrow { @apply text-sm font-semibold text-mint; }
+  .display { @apply font-display font-medium leading-[.98] tracking-[-.033em]; }
   .copy { @apply text-base leading-relaxed text-copy sm:text-lg; }
   .field { @apply grid gap-2 text-sm font-semibold; }
   .field input, .field textarea { @apply w-full rounded-lg border border-line bg-panel px-3.5 py-3 text-base font-normal text-ink; }
   .field input:focus-visible, .field textarea:focus-visible { @apply bg-tint; }
   .field small { @apply text-sm font-normal text-muted; }
-  .error { @apply rounded-lg bg-[#f5e3e0] px-4 py-3 text-sm text-wine-dark; }
+  .error { @apply rounded-lg bg-[#492531] px-4 py-3 text-sm text-[#ffddd9]; }
   .notice { @apply rounded-lg bg-tint px-4 py-3 text-sm text-ink; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal, form { animation: reveal .42s cubic-bezier(.2,.75,.25,1); }
+  @keyframes reveal { from { transform: translateY(12px); opacity: 0; } }
+  .button, button { transition: background-color .2s, color .2s; }
+  .button svg { transition: transform .25s ease-out; }
+  .button:is(:hover,:focus-visible) svg { transform: translateX(3px); }
 }

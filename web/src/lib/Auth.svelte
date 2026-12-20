@@ -1,6 +1,7 @@
 <script>
   import { goto } from '$app/navigation';
   import { api } from '#lib/api';
+  import Landscape from './Landscape.svelte';
   import Brand from '#lib/Brand.svelte';
   import Arrow from '#lib/Arrow.svelte';
 
@@ -32,9 +33,11 @@
   <meta name="robots" content="noindex" />
 </svelte:head>
 
-<header class="shell py-4"><Brand /></header>
+<div class="relative isolate min-h-svh overflow-hidden">
+<Landscape compact />
+<header class="shell py-4 text-ink"><Brand /></header>
 
-<main id="contenido" class="shell grid min-h-[72vh] place-items-center py-8">
+<main id="contenido" class="shell grid min-h-[72vh] items-center justify-items-start py-8">
   <section class="w-full max-w-md rounded-xl border border-line bg-panel p-6 md:p-9">
     <h1 class="display text-5xl">{signup ? 'Crea tu cuenta' : 'Accede a tu cuenta'}</h1>
     <p class="mt-3 text-copy">{signup ? 'Envía una solicitud y consulta cómo avanza.' : 'Revisa tus solicitudes y las novedades de tu proyecto.'}</p>
@@ -48,7 +51,7 @@
         <input id="password" type="password" name="password" autocomplete={signup ? 'new-password' : 'current-password'} minlength={signup ? 12 : undefined} maxlength="72" bind:value={password} aria-describedby={signup ? 'password-help' : undefined} required />
         {#if signup}<small id="password-help">Usa al menos 12 caracteres.</small>{/if}
       </div>
-      {#if signup}<p class="text-sm text-copy">Consulta cómo usamos tus datos en la <a class="rounded-sm font-semibold text-wine underline focus-visible:bg-tint" href="/privacidad/">política de privacidad</a>.</p>{/if}
+      {#if signup}<p class="text-sm text-copy">Consulta cómo usamos tus datos en la <a class="rounded-sm font-semibold text-mint underline focus-visible:bg-tint" href="/privacidad/">política de privacidad</a>.</p>{/if}
       {#if error}<p class="error" role="alert">{error}</p>{/if}
       <button class="button" disabled={busy}>{busy ? 'Un momento…' : signup ? 'Crear cuenta' : 'Entrar'} <Arrow /></button>
     </form>
@@ -58,3 +61,4 @@
     </p>
   </section>
 </main>
+</div>
