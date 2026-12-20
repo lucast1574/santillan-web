@@ -15,7 +15,7 @@
         <h3 class="display text-3xl">Lucas Santillan</h3>
         <p class="mt-3 flex items-center gap-2 text-sm text-mint"><MapPin size={16} /> Lima, Perú</p>
       </div>
-      <p class="leading-relaxed text-copy">Soy Lucas, fundador y desarrollador de Santillan. Construyo apps, plataformas web y herramientas para equipos que quieren simplificar su trabajo.</p>
+      <p class="leading-relaxed text-copy">Fundé Santillan para unir el desarrollo de software con el soporte técnico. Trabajo con AWS, Google Cloud y servidores Linux. También diagnostico y actualizo PCs.</p>
       <a class="text-link" href="https://lucas.santillan.pro/">Ver mi trayectoria <Arrow external /></a>
     </div>
   </div>

@@ -65,7 +65,7 @@
   </header>
   <div class="shell intro">
     <h1>Software a medida<br /><span>para tu negocio</span></h1>
-    <p>Diseñamos y desarrollamos apps, plataformas web y herramientas internas para tu equipo.</p>
+    <p>Desarrollamos apps y plataformas web, gestionamos servidores en la nube y damos soporte técnico a tus PCs.</p>
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
       <a class="button" href="/cotizar/">Pedir cotización <Arrow /></a>
       <a class="inline-flex min-h-11 items-center gap-2 font-medium hover:underline" href="#proyectos">Ver proyectos</a>
@@ -98,8 +98,8 @@
       {:else if active === 'Fundador'}
         <Founder />
       {:else if active === 'Contacto'}
-        <h3 class="text-3xl font-medium">¿Qué quieres construir?</h3>
-        <p class="copy">Déjanos un mensaje para recibir una cotización. No necesitas una cuenta.</p>
+        <h3 class="text-3xl font-medium">¿En qué te ayudamos?</h3>
+        <p class="copy">Cuéntanos qué proyecto o problema técnico tienes para preparar una cotización. No necesitas una cuenta.</p>
         <a class="button" href="/cotizar/">Pedir cotización <Arrow /></a>
         <a class="text-link" href="/acceso/">Ya tengo cuenta</a>
       {:else if active === 'Terminal'}

@@ -10,23 +10,25 @@
   import Showcase from '#lib/Showcase.svelte';
 
   const steps = [
-    ['Cuéntanos tu idea', 'Describe el problema, quién lo tiene y cómo lo resuelves hoy. Puedes empezar sin cuenta.'],
-    ['Revisa la propuesta', 'Definimos qué incluye la primera versión, el precio y los plazos. Con una cuenta podrás consultar la cotización en tu panel.'],
-    ['Sigue el desarrollo', 'Cuando empecemos, revisa las etapas y las actualizaciones del proyecto hasta la entrega.']
+    ['Cuéntanos qué necesitas', 'Describe el problema, quién lo tiene y cómo lo resuelves hoy. Puedes empezar sin cuenta.'],
+    ['Revisa la propuesta', 'Definimos el alcance del trabajo, el precio y los plazos. Con una cuenta podrás consultar la cotización en tu panel.'],
+    ['Sigue el avance', 'Cuando empecemos, revisa las etapas y las actualizaciones del proyecto hasta la entrega.']
   ];
   const questions = [
-    ['¿Qué necesito para pedir una propuesta?', 'Cuéntanos quién usará el producto, qué tarea necesita resolver y cómo la hace hoy. Si ya tienes diseños o referencias, puedes incluir enlaces en la solicitud.'],
+    ['¿Puedo pedir soporte para una sola PC?', 'Sí. Indica el modelo, el sistema operativo y qué sucede al encenderla o usarla. Si buscas mejorar el rendimiento, cuéntanos qué programas usas.'],
+    ['¿Pueden trabajar con mi servidor actual?', 'Sí. Cuéntanos qué tienes alojado y qué falla o quieres cambiar. Podemos revisar la configuración, el despliegue o una migración a la nube. No incluyas contraseñas ni claves de acceso.'],
+    ['¿Qué necesito para pedir una propuesta?', 'Describe el proyecto, servidor o equipo y qué necesitas resolver. Si tienes diseños o referencias, puedes incluir enlaces en la solicitud.'],
     ['¿Pueden conectar las herramientas que ya uso?', 'Sí. Indica qué sistemas usas y qué datos deberían compartir. Con eso podemos revisar qué integraciones permiten sus APIs.'],
-    ['¿Necesito una cuenta para cotizar?', 'No. Envíanos tu nombre, correo, teléfono y una breve descripción del proyecto. Te contactaremos para revisar tu idea.'],
+    ['¿Necesito una cuenta para cotizar?', 'No. Envíanos tu nombre, correo, teléfono y una breve descripción de lo que necesitas. Te contactaremos para revisar tu idea.'],
     ['¿Dónde veo el avance de un proyecto con cuenta?', 'Entra a tu cuenta y abre Mis proyectos. Al elegir una solicitud verás su estado, la última actualización del equipo y tu mensaje original.']
   ];
 </script>
 
 <svelte:head>
-  <title>Santillan — Diseño y desarrollo de software</title>
-  <meta name="description" content="Diseñamos y desarrollamos apps, plataformas web y herramientas internas para equipos que están lanzando un producto o quieren simplificar su operación." />
-  <meta property="og:title" content="Santillan — Diseño y desarrollo de software" />
-  <meta property="og:description" content="Diseño y desarrollo de aplicaciones, plataformas web y herramientas internas." />
+  <title>Santillan — Software, cloud y soporte técnico</title>
+  <meta name="description" content="Desarrollo de apps y plataformas web, infraestructura en AWS y Google Cloud, administración de servidores Linux y soporte técnico de PCs." />
+  <meta property="og:title" content="Santillan — Software, cloud y soporte técnico" />
+  <meta property="og:description" content="Desarrollo de software, administración de servidores y soporte de PCs." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://santillan.pro/" />
   <meta property="og:image" content="https://santillan.pro/aurora.webp" />
@@ -77,7 +79,7 @@
 
   <section class="scroll-in mb-12 grid items-center gap-6 rounded-[14px] bg-tint p-6 sm:p-10 md:mb-16 md:grid-cols-[1fr_auto] lg:p-12">
     <div class="grid gap-3">
-      <h2 class="display text-5xl">Hablemos de tu proyecto</h2>
+      <h2 class="display text-5xl">Hablemos de lo que necesitas</h2>
       <p class="copy">Cuéntanos qué quieres resolver y consulta su avance desde tu panel.</p>
     </div>
     <a class="button" href="/cotizar/">Pedir cotización <Arrow /></a>

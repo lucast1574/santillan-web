@@ -1,6 +1,7 @@
 <script>
   import { flip } from 'svelte/animate';
   import { prefersReducedMotion } from 'svelte/motion';
+  import ProjectArt from './ProjectArt.svelte';
   import projects from './work.json';
   import Arrow from './Arrow.svelte';
 
@@ -53,9 +54,7 @@
   <div class={["gallery", { expanded }]} bind:this={gallery} onscroll={measure} bind:clientWidth={() => null, () => gallery && measure()}>
     {#each visible as item, i (item.slug)}
       <a animate:flip={{ duration: prefersReducedMotion.current ? 0 : 360 }} class="work" href={'/proyectos/' + item.slug + '/'}>
-        <div class="preview scroll-in" data-project={item.slug}>
-          <img width="80" height="80" src={'/iconos/' + item.slug + '.png'} alt="" loading={i < 4 ? 'eager' : 'lazy'} />
-        </div>
+        <ProjectArt slug={item.slug} eager={i < 4} />
         <h3 class="mt-4 flex items-center gap-2 text-xl font-medium">{item.name} <Arrow /></h3>
         <p class="mt-1 text-sm leading-relaxed text-[#b7cadc]">{item.description}</p>
       </a>
@@ -72,23 +71,6 @@
     scrollbar-width: none;
   }
   .work { flex: 0 0 calc((100% - 60px)/4); scroll-snap-align: start; }
-  .preview { display:grid; place-items:center; overflow:hidden; border-radius:14px; aspect-ratio:1.8; background:#f3f6fb; }
-  .preview img { width:clamp(56px,26%,80px); height:auto; border-radius:18%; }
-  [data-project="nexode"] { background:#092420; }
-  [data-project="harkai"] { background:#021931; }
-  [data-project="save-the-date"] { background:#fcf6ef; }
-  [data-project="mapora"] { background:#dcf2de; }
-  [data-project="leasy-ops"] { background:#d5e4ff; }
-  [data-project="bespire"] { background:#dbf4c4; }
-  [data-project="sheeplink"] { background:#d6fff1; }
-  [data-project="the-date"] { background:#fff9ee; }
-  [data-project="vidrios-veca"] { background:#232440; }
-  [data-project="vitruko"] { background:#e3eadb; }
-  [data-project="api-sunat"] { background:#fff; }
-  [data-project="neurafunded"] { background:#171644; }
-  [data-project^="fundedhero"] { background:#fcda69; }
-  [data-project="fundedhero-futures"] { background:#101010; }
-
   .direction, .filter {
     display: grid;
     place-items: center;
@@ -112,15 +94,6 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .gallery { scroll-behavior: smooth; }
-    img { transition: transform .4s cubic-bezier(.2,.85,.25,1.2); animation:stamp .65s backwards; }
-    .work:nth-child(4n+2) img { animation-delay:.08s; }
-    .work:nth-child(4n+3) img { animation-delay:.16s; }
-    .work:nth-child(4n) img { animation-delay:.24s; }
-    @keyframes stamp { from { opacity:0; scale:.55; rotate:-14deg; } 70% { scale:1.08; rotate:3deg; } }
-    @supports (animation-timeline:view()) {
-      .preview img { animation-timeline:view(); animation-range:entry 0% entry 85%; }
-    }
-    .work:is(:hover,:focus-visible) img { transform: scale(1.16) rotate(-7deg); }
     .work { animation: appear .45s ease-out; }
     .work h3 { transition: color .2s; }
     .work h3 :global(svg) { transition: translate .25s; }
