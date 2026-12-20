@@ -1,0 +1,25 @@
+{
+  "name": "santillan-web",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "vite build"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "svelte": "^5.63.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
+}
