@@ -1,47 +1,72 @@
 <script>
+  import { tick } from 'svelte';
+  import { prefersReducedMotion } from 'svelte/motion';
   import { Check } from '@lucide/svelte';
   import Arrow from './Arrow.svelte';
+  import ServiceScene from './ServiceScene.svelte';
   import projects from './work.json';
   import { services } from './services.js';
 
   let { compact = false } = $props();
+  const groups = Object.entries(Object.groupBy(services, service => service.area));
   let selected = $state.raw(services[0]);
   let project = $derived(projects.find(item => item.slug === selected.project));
+  let details;
+
+  async function selectService(service) {
+    selected = service;
+    await tick();
+    details.scrollIntoView({
+      block: 'nearest',
+      behavior: prefersReducedMotion.current ? 'instant' : 'smooth'
+    });
+  }
 </script>
 
-<div class={['grid items-center gap-6', !compact && 'lg:grid-cols-2 lg:gap-16']}>
+<div class={['grid items-start gap-6', !compact && 'lg:grid-cols-[.9fr_1.1fr] lg:gap-16']}>
   <div class="grid gap-6">
-    <h2 class={['display', compact ? 'text-3xl' : 'text-3xl lg:text-5xl']}>¿Qué necesitas?</h2>
-    <div class="grid grid-cols-2 gap-3" role="group" aria-label="Servicios">
-      {#each services as service}
-        <button class="flex min-w-0 items-center gap-3 rounded-xl bg-tint p-3 text-left text-sm font-medium hover:bg-line aria-pressed:bg-mint aria-pressed:text-paper max-sm:flex-col max-sm:items-start sm:p-4" aria-pressed={service === selected} onclick={() => selected = service}>
-          <service.icon class="shrink-0" size={21} />{service.name}
-        </button>
-      {/each}
-    </div>
+    <h2 class={['display text-3xl', !compact && 'lg:text-5xl']}>¿Qué necesitas?</h2>
+    {#each groups as [area, items]}
+      <fieldset class="min-w-0">
+        <legend class="mb-3 font-medium text-copy">{area}</legend>
+        <div class="grid grid-cols-2 gap-2">
+          {#each items as service}
+            <button class={[compact ? 'bg-paper' : 'bg-panel', 'flex min-h-12 items-center gap-3 rounded-lg px-4 py-2 text-left text-sm font-medium hover:bg-tint aria-pressed:bg-tint aria-pressed:text-mint odd:last:col-span-2 max-sm:gap-2 max-sm:px-2']}
+              aria-pressed={service === selected} onclick={() => selectService(service)}>
+              <service.icon class="shrink-0 text-mint" size={18} />{service.name}
+            </button>
+          {/each}
+        </div>
+      </fieldset>
+    {/each}
   </div>
-  <div class="grid gap-5">
+  <div bind:this={details} class="grid scroll-mt-20 gap-5">
     <div aria-live="polite" aria-atomic="true">
       {#key selected}
-        <div class="cascade grid gap-4">
+        <div class="grid gap-5">
+          <ServiceScene {project} />
+          <div class="grid gap-3">
+            <h3 class="text-2xl font-medium">{selected.name}</h3>
+            <p class="leading-relaxed text-copy">{selected.detail}</p>
+          </div>
           {#if selected.tasks}
-            <ul class="grid gap-4 rounded-xl bg-tint p-5">
-              {#each selected.tasks as task}
-                <li class="flex items-center gap-3"><Check class="shrink-0 text-mint" size={18} />{task}</li>
+            <ul class="grid gap-4">
+              {#each selected.tasks as [title, description]}
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-copy">
+                  <Check class="mt-1 shrink-0 text-mint" size={16} />
+                  <div><strong class="font-medium text-ink">{title}</strong><br />{description}</div>
+                </li>
               {/each}
             </ul>
-          {:else}
-            <a class="group grid gap-4 rounded-lg focus-visible:text-mint" href={'/proyectos/' + project.slug + '/'}>
-              <div class={['overflow-hidden rounded-xl', compact ? 'h-32' : 'aspect-[2/1]']}>
-                <img src={project.image} alt="" loading="lazy" class={['size-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105', project.slug !== 'leasy-ops' && 'object-top']} />
-              </div>
-              <span class="flex items-center gap-2 font-semibold text-mint">Ver el caso de {project.name} <Arrow /></span>
-            </a>
           {/if}
-          <p class="leading-relaxed text-copy">{selected.detail}</p>
         </div>
       {/key}
     </div>
-    <a class={['button', compact && 'max-sm:order-first']} href={'/cotizar/?servicio=' + selected.id}>Pedir cotización <Arrow /></a>
+    <div class="flex flex-wrap items-center gap-5">
+      <a class="button" href={'/cotizar/?servicio=' + selected.id}>Pedir cotización <Arrow /></a>
+      {#if project}
+        <a class="text-link" href={'/proyectos/' + project.slug + '/'}>Ver el caso de {project.name} <Arrow /></a>
+      {/if}
+    </div>
   </div>
 </div>

@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
 
-  let { slug, eager } = $props();
+  let { slug, eager, compact = false } = $props();
   let frame;
   let visible = $state(false);
   const charts = ['neurafunded', 'fundedhero', 'fundedhero-futures', 'umbral'];
@@ -13,7 +13,7 @@
   });
 </script>
 
-<div bind:this={frame} class={['preview scroll-in', { visible }]} data-project={slug} aria-hidden="true">
+<div bind:this={frame} class={['preview', { visible, compact, 'scroll-in': !compact }]} data-project={slug} aria-hidden="true">
   {#if charts.includes(slug)}
     <svg viewBox="0 0 300 100" preserveAspectRatio="none">
       <path d="M-6 82 28 66 52 72 83 40 105 54 128 36 162 65 184 55 206 65 240 22 267 36 310 5" pathLength="100" />
@@ -30,6 +30,9 @@
     position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden;
     border-radius:14px; aspect-ratio:1.8; background:#f3f6fb;
   }
+  .preview.compact { aspect-ratio:auto; height:100%; border-radius:0; padding-bottom:43%; }
+  .preview.compact .mark { width:27%; }
+  .compact::before, .compact::after { margin-bottom:43%; }
   .mark { width:clamp(56px,26%,80px); z-index:1; }
   img { width:100%; border-radius:18%; }
   .preview::before, .preview::after { position:absolute; pointer-events:none; }

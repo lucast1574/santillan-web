@@ -65,7 +65,7 @@
   </header>
   <div class="shell intro">
     <h1>Software a medida<br /><span>para tu negocio</span></h1>
-    <p>Desarrollamos apps y plataformas web, gestionamos servidores en la nube y damos soporte técnico a tus PCs.</p>
+    <p>Desarrollamos apps y plataformas web, gestionamos servidores en la nube y damos soporte técnico a las computadoras de tu empresa.</p>
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
       <a class="button" href="/cotizar/">Pedir cotización <Arrow /></a>
       <a class="inline-flex min-h-11 items-center gap-2 font-medium hover:underline" href="#proyectos">Ver proyectos</a>

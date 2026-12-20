@@ -15,7 +15,7 @@
     ['Sigue el avance', 'Cuando empecemos, revisa las etapas y las actualizaciones del proyecto hasta la entrega.']
   ];
   const questions = [
-    ['¿Puedo pedir soporte para una sola PC?', 'Sí. Indica el modelo, el sistema operativo y qué sucede al encenderla o usarla. Si buscas mejorar el rendimiento, cuéntanos qué programas usas.'],
+    ['¿Cómo cotizo el soporte para las PCs de mi empresa?', 'Indica cuántas computadoras y laptops usan, qué sistemas tienen y qué áreas necesitan atención. Con esos datos podemos proponer un plan de mantenimiento o renovación por etapas.'],
     ['¿Pueden trabajar con mi servidor actual?', 'Sí. Cuéntanos qué tienes alojado y qué falla o quieres cambiar. Podemos revisar la configuración, el despliegue o una migración a la nube. No incluyas contraseñas ni claves de acceso.'],
     ['¿Qué necesito para pedir una propuesta?', 'Describe el proyecto, servidor o equipo y qué necesitas resolver. Si tienes diseños o referencias, puedes incluir enlaces en la solicitud.'],
     ['¿Pueden conectar las herramientas que ya uso?', 'Sí. Indica qué sistemas usas y qué datos deberían compartir. Con eso podemos revisar qué integraciones permiten sus APIs.'],
@@ -26,9 +26,9 @@
 
 <svelte:head>
   <title>Santillan — Software, cloud y soporte técnico</title>
-  <meta name="description" content="Desarrollo de apps y plataformas web, infraestructura en AWS y Google Cloud, administración de servidores Linux y soporte técnico de PCs." />
+  <meta name="description" content="Desarrollo de apps y plataformas web, infraestructura en AWS y Google Cloud, administración de servidores Linux y soporte técnico de PCs empresariales." />
   <meta property="og:title" content="Santillan — Software, cloud y soporte técnico" />
-  <meta property="og:description" content="Desarrollo de software, administración de servidores y soporte de PCs." />
+  <meta property="og:description" content="Desarrollo de software, administración de servidores y soporte de PCs empresariales." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://santillan.pro/" />
   <meta property="og:image" content="https://santillan.pro/aurora.webp" />
