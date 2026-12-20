@@ -4,13 +4,21 @@
 
   import Services from '#lib/Services.svelte';
   import { Plus } from '@lucide/svelte';
+  import Welcome from '#lib/Welcome.svelte';
+  import Founder from '#lib/Founder.svelte';
   import Desktop from '#lib/Desktop.svelte';
   import Showcase from '#lib/Showcase.svelte';
 
+  const steps = [
+    ['Cuéntanos tu idea', 'Describe el problema, quién lo tiene y cómo lo resuelves hoy. Puedes empezar sin cuenta.'],
+    ['Revisa la propuesta', 'Definimos qué incluye la primera versión, el precio y los plazos. Con una cuenta podrás consultar la cotización en tu panel.'],
+    ['Sigue el desarrollo', 'Cuando empecemos, revisa las etapas y las actualizaciones del proyecto hasta la entrega.']
+  ];
   const questions = [
     ['¿Qué necesito para pedir una propuesta?', 'Cuéntanos quién usará el producto, qué tarea necesita resolver y cómo la hace hoy. Si ya tienes diseños o referencias, puedes incluir enlaces en la solicitud.'],
     ['¿Pueden conectar las herramientas que ya uso?', 'Sí. Indica qué sistemas usas y qué datos deberían compartir. Con eso podemos revisar qué integraciones permiten sus APIs.'],
-    ['¿Dónde veo el avance?', 'Entra a tu cuenta y abre Mis proyectos. Al elegir una solicitud verás su estado, la última actualización del equipo y tu mensaje original.']
+    ['¿Necesito una cuenta para cotizar?', 'No. Envíanos tu nombre, correo, teléfono y una breve descripción del proyecto. Te contactaremos para revisar tu idea.'],
+    ['¿Dónde veo el avance de un proyecto con cuenta?', 'Entra a tu cuenta y abre Mis proyectos. Al elegir una solicitud verás su estado, la última actualización del equipo y tu mensaje original.']
   ];
 </script>
 
@@ -25,12 +33,31 @@
   <link rel="canonical" href="https://santillan.pro/" />
 </svelte:head>
 
+<Welcome />
 <main id="contenido">
   <Desktop />
   <Showcase />
   <div class="shell pt-16 md:pt-24">
   <section id="servicios" class="mb-16 md:mb-24">
     <Services />
+  </section>
+
+  <section class="mb-16 grid gap-8 md:mb-24">
+    <h2 class="display text-4xl lg:text-5xl">De la idea a la entrega</h2>
+    <ol class="grid gap-6 md:grid-cols-3">
+      {#each steps as [title, text], index}
+        <li class="scroll-in grid content-start gap-3 border-t border-line pt-5">
+          <span class="font-mono text-mint">0{index+1}</span>
+          <h3 class="text-2xl">{title}</h3>
+          <p class="leading-relaxed text-copy">{text}</p>
+        </li>
+      {/each}
+    </ol>
+  </section>
+
+  <section class="mb-16 grid items-start gap-8 md:mb-24 md:grid-cols-[.8fr_1.2fr]">
+    <h2 class="display text-4xl lg:text-5xl">Detrás de Santillan</h2>
+    <Founder />
   </section>
 
   <section class="mb-16 grid items-start gap-6 md:mb-24 md:grid-cols-[.8fr_1.2fr] md:gap-14">
@@ -53,7 +80,7 @@
       <h2 class="display text-5xl">Hablemos de tu proyecto</h2>
       <p class="copy">Cuéntanos qué quieres resolver y consulta su avance desde tu panel.</p>
     </div>
-    <a class="button" href="/registro/">Crear una solicitud <Arrow /></a>
+    <a class="button" href="/cotizar/">Pedir cotización <Arrow /></a>
   </section>
   </div>
 </main>

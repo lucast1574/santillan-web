@@ -6,16 +6,16 @@
 </script>
 
 <div class="cascade grid gap-6">
-  <div class="grid items-center gap-6 sm:grid-cols-[42%_1fr]">
-    <div class="portrait overflow-hidden rounded-2xl">
-      <img src="/lucas.webp" width="680" height="680" class="w-full object-cover object-top max-sm:max-h-60" alt="Lucas ilustrado con el búho de Santillan" />
+  <div class="grid items-center gap-6 sm:grid-cols-[34%_1fr]">
+    <div class="portrait w-fit overflow-hidden rounded-2xl">
+      <img src="/lucas.webp" width="540" height="540" class="w-full max-sm:w-36" alt="Caricatura de Lucas Santillan" />
     </div>
     <div class="grid justify-items-start gap-4">
       <div>
         <h3 class="display text-3xl">Lucas Santillan</h3>
         <p class="mt-3 flex items-center gap-2 text-sm text-mint"><MapPin size={16} /> Lima, Perú</p>
       </div>
-      <p class="leading-relaxed text-copy">Soy desarrollador de software. En Nexode trabajé en despliegues en la nube y en Leasy Ops conecté las visitas de campo con el panel de operaciones.</p>
+      <p class="leading-relaxed text-copy">Soy Lucas, fundador y desarrollador de Santillan. Construyo apps, plataformas web y herramientas para equipos que quieren simplificar su trabajo.</p>
       <a class="text-link" href="https://lucas.santillan.pro/">Ver mi trayectoria <Arrow external /></a>
     </div>
   </div>

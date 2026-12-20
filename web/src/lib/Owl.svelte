@@ -22,8 +22,8 @@
       const dx = clientX - (bounds.left + bounds.width / 2);
       const dy = clientY - (bounds.top + bounds.height * .4);
       const distance = Math.max(75, Math.hypot(dx, dy));
-      owl.style.setProperty('--x', 6 * dx / distance + 'px');
-      owl.style.setProperty('--y', 6 * dy / distance + 'px');
+      owl.style.setProperty('--x', 3.8 * dx / distance + 'px');
+      owl.style.setProperty('--y', 3.8 * dy / distance + 'px');
       owl.style.setProperty('--tilt', 5 * dx / distance + 'deg');
     }
 
@@ -48,25 +48,21 @@
 </script>
 
 <svg bind:this={face} class={{ visible }} viewBox="-12 0 124 126" fill="#77f3ce" aria-hidden="true">
-  <path fill="#20ac98" d="M18 60Q-6 118 50 118T82 60Z"/>
-  <ellipse fill="#b2ffe8" cx="50" cy="89" rx="29" ry="27"/>
-  <g fill="#108477" stroke="#77f3ce" stroke-width="2">
-    <path d="M19 53Q-2 66 7 109Q31 102 31 73Z"/>
-    <path d="M81 53Q102 66 93 109Q69 102 69 73Z"/>
-  </g>
-  <path d="m41 98 9 5 9-5" fill="none" stroke="#42c9ab" stroke-width="4" stroke-linecap="round"/>
-  <path stroke="#ffbf73" stroke-width="6" stroke-linecap="round" d="M29 114v7m7-7v7m7-7v7m14-7v7m7-7v7m7-7v7"/>
+  <path stroke="#ffbd68" stroke-width="9" stroke-linecap="round" d="M28 111v6m10-6v6m24-6v6m10-6v6"/>
+  <ellipse cx="50" cy="77" rx="44" ry="37" />
+  <ellipse cx="50" cy="90" rx="28" ry="22" fill="#fff6df"/>
+  <ellipse cx="12" cy="82" rx="12" ry="20" fill="#37c7a6" transform="rotate(18 12 82)"/>
+  <ellipse class="wing" cx="88" cy="82" rx="12" ry="20" fill="#37c7a6"/>
   <g class="head">
-    <path d="M4 10 30 20Q50 13 70 20L96 10 90 40Q98 78 50 96 2 78 10 40Z"/>
-    <path fill="#080f18" d="M50 41C23 16 1 55 26 68Q42 75 50 57 58 75 74 68C99 55 77 16 50 41Z"/>
-    <path fill="#ed904c" d="M43 73 50 68 57 73 50 82Z"/>
-    <path fill="#ffd38a" d="M43 73 50 68 57 73Z"/>
+    <path d="M4 41Q-3 3 8 9L30 18Q50 12 70 18L92 9Q103 3 96 41C112 102-12 102 4 41Z"/>
+    <path fill="#fff6df" d="M50 38C19 5-12 67 32 75Q50 83 68 75C112 67 81 5 50 38Z"/>
+    <path fill="#ffac49" d="M42 60Q50 54 58 60Q50 77 42 60Z"/>
+    <g fill="#ff9784"><ellipse cx="19" cy="62" rx="6" ry="3"/><ellipse cx="81" cy="62" rx="6" ry="3"/></g>
     <g class="eyes">
-      {#each [33, 67] as x}
+      {#each [31, 69] as x}
         <g class="pupil">
-          <circle cx={x} cy="51" r="9"/>
-          <circle cx={x} cy="51" r="4.8" fill="#081928"/>
-          <circle cx={x-2} cy="48" r="2" fill="white"/>
+          <ellipse cx={x} cy="49" rx="8" ry="10" fill="#192734"/>
+          <circle cx={x-2} cy="46" r="3" fill="white"/>
         </g>
       {/each}
     </g>
@@ -76,9 +72,11 @@
 <style>
   svg { width:100%; overflow:visible; }
   @media(prefers-reduced-motion:no-preference) {
+    .visible .wing { transform-origin:86px 71px; animation:wave 1.25s 1.3s ease-in-out; }
+    @keyframes wave { 30%,65% { rotate:-112deg; } 48%,82% { rotate:-70deg; } }
     .visible .head { transform-origin:50px 78px; rotate:var(--tilt,0deg); transition:rotate .38s ease-out; animation:bob 5s ease-in-out infinite; }
     .visible .pupil { translate:var(--x,0px) var(--y,0px); transition:translate .13s ease-out; }
-    .visible .eyes { transform-origin:50px 51px; animation:blink 8.3s ease-in-out infinite; }
+    .visible .eyes { transform-origin:50px 49px; animation:blink 8.3s ease-in-out infinite; }
     @keyframes blink {
       0%,20%,22%,63%,65%,67%,69%,100% { transform:scaleY(1); }
       21%,64%,68% { transform:scaleY(.06); }

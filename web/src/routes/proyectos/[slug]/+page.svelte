@@ -66,7 +66,7 @@
     </section>
   </div>
   <nav aria-label="Más proyectos" class="shell flex flex-wrap items-center justify-between gap-8 pb-16">
-    <a class="button" href="/registro/">Cuéntanos tu proyecto <Arrow /></a>
+    <a class="button" href="/cotizar/">Pedir cotización <Arrow /></a>
     <a class="group grid gap-2 hover:text-mint" href={'/proyectos/' + next.slug + '/'}>
       <span class="text-sm text-muted">Siguiente proyecto</span>
       <span class="flex items-center gap-4 text-2xl">{next.name} <ArrowRight class="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" /></span>

@@ -9,6 +9,7 @@
   let error = $state('');
 
   import { stages as labels, milestones } from './stages.js';
+  const quoteLabels = { new: 'Recibida', contacted: 'En conversación', quoted: 'Cotizada', won: 'Aceptada', lost: 'Cerrada' };
   const dateFormat = new Intl.DateTimeFormat('es', { dateStyle: 'medium' });
 
   function edit() {
@@ -53,6 +54,13 @@
         </li>
       {/each}
     </ol>
+  {/if}
+  {#if project.quoteStage}
+    <section class="grid gap-3 rounded-xl bg-paper p-4">
+      <h3 class="font-semibold text-mint">Cotización · {quoteLabels[project.quoteStage]}</h3>
+      <p class="whitespace-pre-wrap text-copy wrap-anywhere">{project.proposal || (project.quoteStage === 'lost' ? 'Consulta cerrada.' : 'Recibimos tu consulta. Aquí podrás ver la propuesta cuando esté disponible.')}</p>
+      {#if admin}<a class="text-link w-fit" href="/admin/leads/">Gestionar en Leads</a>{/if}
+    </section>
   {/if}
   {#if project.note}
     <div class="grid gap-1.5 border-l-2 border-mint bg-paper px-4 py-3">

@@ -206,3 +206,11 @@ func (s *server) password(w http.ResponseWriter, r *http.Request) {
 	s.cookie(w, token, int(sessionLifetime.Seconds()))
 	w.WriteHeader(http.StatusNoContent)
 }
+
+func (s *server) requireAdmin(w http.ResponseWriter, r *http.Request) bool {
+	user, ok := s.signedIn(w, r)
+	if ok && !user.Admin {
+		reject(w, http.StatusForbidden, "Esta acción requiere acceso de administración")
+	}
+	return ok && user.Admin
+}

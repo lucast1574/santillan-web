@@ -30,7 +30,11 @@
     loading = true;
     loadError = '';
     try {
-      account ??= await api('session');
+      if (!account) {
+        const user = await api('session');
+        if (!user.admin && !admin) await api('leads/claim', { method: 'POST' });
+        account = user;
+      }
       if (account.admin !== admin) {
         await goto(account.admin ? '/admin/' : '/panel/', { replaceState: true });
         return;

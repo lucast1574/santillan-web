@@ -1,6 +1,5 @@
 <script>
   import { Smartphone, PanelsTopLeft, Workflow, Cable } from '@lucide/svelte';
-  import Owl from './Owl.svelte';
   import Arrow from './Arrow.svelte';
   import projects from './work.json';
 
@@ -17,10 +16,7 @@
 
 <div class={['grid items-center gap-6', !compact && 'md:grid-cols-2 md:gap-16']}>
   <div class="grid gap-6">
-    <div class="flex items-center gap-4">
-      <div class="w-16 shrink-0"><Owl /></div>
-      <h2 class={['display', compact ? 'text-3xl' : 'text-3xl lg:text-5xl']}>¿Qué necesitas construir?</h2>
-    </div>
+    <h2 class={['display', compact ? 'text-3xl' : 'text-3xl lg:text-5xl']}>¿Qué necesitas construir?</h2>
     <div class="grid grid-cols-2 gap-3" role="group" aria-label="Tipo de solución">
       {#each services as service}
         <button class="flex min-w-0 items-center gap-3 rounded-xl bg-tint p-3 text-left text-sm font-medium hover:bg-line aria-pressed:bg-mint aria-pressed:text-paper max-sm:flex-col max-sm:items-start sm:p-4" aria-pressed={service === selected} onclick={() => selected = service}>
@@ -28,7 +24,7 @@
         </button>
       {/each}
     </div>
-    {#if !compact}<a class="text-link w-fit" href="/registro/">Cuéntanos tu idea <Arrow /></a>{/if}
+    {#if !compact}<a class="text-link w-fit" href="/cotizar/">Pedir cotización <Arrow /></a>{/if}
   </div>
   <div aria-live="polite" aria-atomic="true">
     {#key selected}
@@ -43,5 +39,5 @@
       </div>
     {/key}
   </div>
-  {#if compact}<a class="button" href="/registro/">Crear solicitud <Arrow /></a>{/if}
+  {#if compact}<a class="button" href="/cotizar/">Pedir cotización <Arrow /></a>{/if}
 </div>

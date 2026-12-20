@@ -9,6 +9,8 @@ import (
 )
 
 type projectRequest struct {
+	QuoteStage  string    `json:"quoteStage,omitempty"`
+	Proposal    string    `json:"proposal,omitempty"`
 	ID          int64     `json:"id"`
 	Title       string    `json:"title"`
 	Description string    `json:"description"`
@@ -30,8 +32,8 @@ func (s *server) listRequests(w http.ResponseWriter, r *http.Request) {
 		page = 1
 	}
 	rows, err := s.db.Query(r.Context(), `SELECT p.id, p.title, p.description, p.status, p.update_note, p.updated_at,
-		CASE WHEN $2 THEN a.email ELSE '' END
-		FROM requests p JOIN accounts a ON a.id = p.account_id
+		CASE WHEN $2 THEN a.email ELSE '' END, COALESCE(l.stage,''), COALESCE(l.proposal,'')
+		FROM requests p JOIN accounts a ON a.id = p.account_id LEFT JOIN leads l ON l.id=p.lead_id
 		WHERE p.account_id = $1 OR $2 ORDER BY p.updated_at DESC, p.id DESC LIMIT $3 OFFSET $4`,
 		user.ID, user.Admin, pageSize+1, (page-1)*pageSize)
 	if err != nil {
@@ -42,7 +44,7 @@ func (s *server) listRequests(w http.ResponseWriter, r *http.Request) {
 	projects := make([]projectRequest, 0, pageSize+1)
 	for rows.Next() {
 		var item projectRequest
-		if err := rows.Scan(&item.ID, &item.Title, &item.Description, &item.Status, &item.Note, &item.UpdatedAt, &item.Email); err != nil {
+		if err := rows.Scan(&item.ID, &item.Title, &item.Description, &item.Status, &item.Note, &item.UpdatedAt, &item.Email, &item.QuoteStage, &item.Proposal); err != nil {
 			failure(w)
 			return
 		}
@@ -92,12 +94,7 @@ func (s *server) createRequest(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) updateRequest(w http.ResponseWriter, r *http.Request) {
-	user, ok := s.signedIn(w, r)
-	if !ok {
-		return
-	}
-	if !user.Admin {
-		reject(w, http.StatusForbidden, "Esta acción requiere acceso de administración")
+	if !s.requireAdmin(w, r) {
 		return
 	}
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
