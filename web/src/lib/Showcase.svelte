@@ -1,5 +1,6 @@
 <script>
   import EmblaCarousel from 'embla-carousel';
+  import AutoScroll from 'embla-carousel-auto-scroll';
   import { ChevronLeft, ChevronRight } from '@lucide/svelte';
   import { flip } from 'svelte/animate';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -12,44 +13,62 @@
   let expanded = $state(false);
   let visible = $derived(projects.filter(item => category === 'Todos' || item.kind === category));
   let viewport = $state();
-  let carousel;
+  let advance;
+
+  function animateEdges(root, slides) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, boundingClientRect, rootBounds, intersectionRatio } of entries) {
+        const side = boundingClientRect.left < rootBounds.left ? -1 : 1;
+        const edge = (1 - intersectionRatio) ** 2;
+        target.style.setProperty('--edge', edge);
+        target.style.setProperty('--turn', side * edge * 28 + 'deg');
+      }
+    }, { root, threshold: Array.from({ length: 61 }, (_, i) => i / 60) });
+    slides.forEach(slide => observer.observe(slide));
+    return observer;
+  }
 
   $effect(() => {
     if (!viewport) return;
     const root = viewport;
     const reduced = prefersReducedMotion.current;
-    const api = EmblaCarousel(root, { loop: true, align: 'start', duration: reduced ? 0 : 32 });
-    carousel = api;
+    const motion = AutoScroll({ speed: 2.2, startDelay: 0, playOnInit: false });
+    const api = EmblaCarousel(root, { loop: true, align: 'start', duration: reduced ? 0 : 22 }, reduced ? [] : [motion]);
+    let inView = false;
+
+    function sync(delay = 0) {
+      if (reduced) return;
+      if (inView && !document.hidden && !root.querySelector(':focus-visible')) motion.play(delay);
+      else motion.stop();
+    }
+
+    advance = direction => {
+      if (!reduced) motion.stop();
+      if (direction > 0) api.scrollNext();
+      else api.scrollPrev();
+      sync(1100);
+    };
     if (reduced) return () => api.destroy();
 
-    let timer;
-    let inView = false;
-    function stop() {
-      clearTimeout(timer);
-    }
-    function schedule() {
-      stop();
-      if (inView && !document.hidden && !root.matches(':focus-within')) {
-        timer = setTimeout(() => api.scrollNext(), 4500);
-      }
-    }
+    const refresh = () => sync();
 
     const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= .35;
-      schedule();
-    }, { threshold: .35 });
+      inView = entry.isIntersecting;
+      sync();
+    });
     observer.observe(root);
-    api.on('pointerDown', stop).on('pointerUp', schedule).on('select', schedule);
-    root.addEventListener('focusin', stop);
-    root.addEventListener('focusout', schedule);
-    document.addEventListener('visibilitychange', schedule);
+    const edges = animateEdges(root, api.slideNodes());
+    api.on('pointerUp', () => sync(1100)).on('reInit', refresh);
+    root.addEventListener('focusin', refresh);
+    root.addEventListener('focusout', refresh);
+    document.addEventListener('visibilitychange', refresh);
 
     return () => {
-      stop();
+      edges.disconnect();
       observer.disconnect();
-      document.removeEventListener('visibilitychange', schedule);
-      root.removeEventListener('focusin', stop);
-      root.removeEventListener('focusout', schedule);
+      document.removeEventListener('visibilitychange', refresh);
+      root.removeEventListener('focusin', refresh);
+      root.removeEventListener('focusout', refresh);
       api.destroy();
     };
   });
@@ -68,8 +87,8 @@
         {expanded ? 'Ver carrusel' : 'Ver los ' + projects.length}
       </button>
       {#if !expanded}
-        <button class="direction" aria-label="Proyectos anteriores" onclick={() => carousel.scrollPrev()}><ChevronLeft size={21} /></button>
-        <button class="direction" aria-label="Proyectos siguientes" onclick={() => carousel.scrollNext()}><ChevronRight size={21} /></button>
+        <button class="direction" aria-label="Proyectos anteriores" onclick={() => advance(-1)}><ChevronLeft size={21} /></button>
+        <button class="direction" aria-label="Proyectos siguientes" onclick={() => advance(1)}><ChevronRight size={21} /></button>
       {/if}
     </div>
   </div>
@@ -87,7 +106,7 @@
       {/each}
     </div>
   {:else}
-    <div bind:this={viewport} class="overflow-hidden" role="group" aria-roledescription="carrusel" aria-label="Proyectos">
+    <div bind:this={viewport} class="viewport overflow-hidden" role="group" aria-roledescription="carrusel" aria-label="Proyectos">
       <div class="track">
         {#each projects as item, i (item.slug)}
           {@render card(item, i)}
@@ -99,7 +118,7 @@
 
 {#snippet card(item, i)}
   <a class="work" href={'/proyectos/' + item.slug + '/'}>
-    <ProjectArt slug={item.slug} eager={i < 4} />
+    <div class="art"><ProjectArt slug={item.slug} eager={i < 4} /></div>
     <h3 class="mt-4 flex items-center gap-2 text-xl font-medium">{item.name} <Arrow /></h3>
     <p class="mt-1 text-sm leading-relaxed text-[#b7cadc]">{item.description}</p>
   </a>
@@ -130,6 +149,12 @@
     .gallery { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: no-preference) {
+    .viewport:not(:focus-within) { mask-image:linear-gradient(to right, transparent, black 6%, black 94%, transparent); }
+    .track .work { opacity:calc(1 - var(--edge, 0) * .94); transition:opacity .12s linear; }
+    .track .art {
+      transform:perspective(740px) rotateY(var(--turn, 0deg)) scale(calc(1 - var(--edge, 0) * .16));
+      transition:transform .12s linear;
+    }
     .gallery .work { animation: appear .45s ease-out; }
     .work h3 { transition: color .2s; }
     .work h3 :global(svg) { transition: translate .25s; }

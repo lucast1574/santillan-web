@@ -2,7 +2,8 @@
   import { page } from '$app/state';
   import { company, home, origin } from './seo.js';
 
-  let { title, description, image = '/aurora.webp', alt = 'Aurora sobre las montañas de Santillan', entity } = $props();
+  const cover = '/santillan-social.jpg';
+  let { title, description, image = cover, alt = 'Santillan — Software, cloud y soporte TI', entity } = $props();
   let canonical = $derived(origin + page.url.pathname);
   let graph = $derived.by(() => {
     const website = { '@type': 'WebSite', '@id': home + '#web', name: company.name, url: home, inLanguage: 'es-PE', publisher: company };
@@ -35,6 +36,11 @@
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={origin + image} />
+  {#if image === cover}
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  {/if}
   <meta property="og:image:alt" content={alt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
