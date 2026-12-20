@@ -1,4 +1,6 @@
 <script>
+  import { origin, company } from '#lib/seo.js';
+  import Seo from '#lib/Seo.svelte';
   import { ArrowLeft, ArrowRight } from '@lucide/svelte';
   import Arrow from '#lib/Arrow.svelte';
   import Brand from '#lib/Brand.svelte';
@@ -6,19 +8,13 @@
 
   let { data } = $props();
   let { project, detail, next } = $derived(data);
-  let canonical = $derived('https://santillan.pro/proyectos/' + project.slug + '/');
+  let headline = $derived(project.name + ' · ' + detail.title);
 </script>
 
-<svelte:head>
-  <title>{project.name} — Proyectos de Santillan</title>
-  <meta name="description" content={detail.what} />
-  <link rel="canonical" href={canonical} />
-  <meta property="og:title" content={project.name + ' — Santillan'} />
-  <meta property="og:description" content={detail.what} />
-  <meta property="og:type" content="article" />
-  <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={'https://santillan.pro' + project.image} />
-</svelte:head>
+<Seo title={headline + ' | Santillan'} description={detail.what}
+  image={project.image} alt={detail.alt ?? 'Vista de ' + project.name}
+  entity={{ '@type': 'Article', name: project.name, headline,
+    author: company, image: origin + project.image, description: detail.what, keywords: detail.tech }} />
 
 {#key project.slug}
 <main id="contenido">
@@ -38,7 +34,7 @@
           {detail.linkLabel ?? 'Visitar sitio'} <Arrow external />
         </a>
       </div>
-      <img class="cover max-h-[460px] w-auto max-w-full justify-self-center rounded-xl" src={project.image} alt={detail.alt ?? 'Vista de ' + project.name} />
+      <img fetchpriority="high" class="cover max-h-[460px] w-auto max-w-full justify-self-center rounded-xl" src={project.image} alt={detail.alt ?? 'Vista de ' + project.name} />
     </div>
   </div>
   <div class="shell grid gap-10 py-10 md:grid-cols-[1.2fr_1fr] md:gap-20 md:py-16">

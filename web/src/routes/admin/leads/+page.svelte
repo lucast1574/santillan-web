@@ -70,7 +70,7 @@
   }
 </script>
 
-<svelte:head><title>Leads · Santillan</title></svelte:head>
+<svelte:head><title>Leads · Santillan</title><meta name="robots" content="noindex" /></svelte:head>
 <PortalHeader {account} current="leads" />
 <main id="contenido" class="shell grid gap-6 py-10">
   <header class="flex flex-wrap items-center justify-between gap-4">

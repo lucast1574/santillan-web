@@ -1,0 +1,77 @@
+{
+  "app": {
+    "summary": "Diseñamos, desarrollamos y publicamos aplicaciones móviles para iPhone y Android. Definimos contigo qué funciones necesita la primera versión.",
+    "steps": [
+      ["Recorrido del usuario", "Elegimos una tarea completa, como enviar un reporte con foto y ubicación, y dibujamos las pantallas necesarias para terminarla."],
+      ["Desarrollo y pruebas", "Conectamos la app con tu sistema y probamos permisos, notificaciones y conexiones lentas en los dispositivos que usa tu público."],
+      ["Publicación", "Preparamos los recursos y la ficha de cada tienda y te acompañamos durante la revisión de Apple y Google."]
+    ],
+    "question": "¿Puedo empezar con una sola plataforma?",
+    "answer": "Sí. Si tu personal ya usa teléfonos Android, podemos probar primero con esos equipos. Para una app abierta al público conviene revisar qué dispositivos usan tus clientes antes de elegir."
+  },
+  "web": {
+    "summary": "Desarrollamos portales de clientes y plataformas de suscripción con cuentas, permisos y paneles para gestionar pedidos y entregas.",
+    "steps": [
+      ["Cuentas y permisos", "Definimos qué puede consultar o modificar cada cliente y qué tareas quedan en manos de tu equipo."],
+      ["Flujo de pedidos", "Organizamos la solicitud, la revisión y la entrega para que ambas partes vean en qué punto está cada pedido."],
+      ["Panel de gestión", "Reunimos los pedidos pendientes y las acciones necesarias para atenderlos desde el navegador."]
+    ],
+    "question": "¿Puedo mantener mi sitio actual?",
+    "answer": "Sí. El portal puede funcionar en un subdominio y conservar el sitio público. Si ya hay cuentas de clientes, revisamos cómo integrarlas antes de plantear una migración."
+  },
+  "operaciones": {
+    "summary": "Creamos paneles para organizar turnos, registrar asistencia y coordinar tareas entre oficinas y personal de campo.",
+    "steps": [
+      ["Proceso actual", "Revisamos una tarea real de principio a fin e identificamos dónde se duplican registros o se pierde información."],
+      ["Responsabilidades", "Definimos quién carga los datos, quién revisa los cambios y qué información necesita cada área."],
+      ["Prueba con un equipo", "Probamos el flujo con un grupo pequeño antes de extenderlo a los demás turnos o sedes."]
+    ],
+    "question": "¿Qué preparo si hoy trabajamos con hojas de cálculo?",
+    "answer": "Basta una plantilla con datos ficticios y un ejemplo de cómo cambia durante la jornada. Eso permite identificar las columnas, validaciones y reportes que conviene conservar."
+  },
+  "integraciones": {
+    "summary": "Conectamos aplicaciones, tiendas y sistemas internos mediante APIs para evitar la carga manual de datos y detectar errores de sincronización.",
+    "steps": [
+      ["Origen de los datos", "Identificamos qué sistema conserva el dato oficial y qué campos necesita recibir la otra aplicación."],
+      ["Sincronización", "Elegimos entre avisos en tiempo real y actualizaciones periódicas según las funciones disponibles en cada sistema."],
+      ["Control de errores", "Probamos registros repetidos, respuestas incompletas y cortes de conexión para que el equipo pueda corregir los envíos pendientes."]
+    ],
+    "question": "¿Qué pasa si una herramienta no tiene API?",
+    "answer": "Revisamos si admite importaciones o exportaciones programadas. Un archivo de intercambio puede bastar cuando la información se actualiza una vez al día."
+  },
+  "cloud": {
+    "summary": "Preparamos y migramos aplicaciones, bases de datos y almacenamiento a AWS y Google Cloud con entornos separados para pruebas y producción.",
+    "steps": [
+      ["Inventario", "Revisamos consumo, bases de datos, archivos y dependencias para decidir qué conviene migrar y qué puede quedarse donde está."],
+      ["Entorno de prueba", "Configuramos los servicios y validamos con una copia de prueba que la aplicación conecta, guarda y recupera información."],
+      ["Cambio a producción", "Acordamos una ventana de migración y los pasos para volver al entorno anterior si una comprobación falla."]
+    ],
+    "question": "¿Cómo se estima el costo mensual de la nube?",
+    "answer": "Partimos del tráfico, las horas de uso y el volumen de archivos y bases de datos. Si ya tienes un proveedor, un resumen de consumo sin datos sensibles ayuda a comparar opciones."
+  },
+  "servidores": {
+    "summary": "Configuramos y administramos servidores Linux para aplicaciones web, con accesos SSH, dominios, certificados HTTPS y almacenamiento.",
+    "steps": [
+      ["Revisión del servidor", "Identificamos qué servicios están activos y revisamos memoria, espacio en disco y registros relacionados con el problema."],
+      ["Configuración", "Organizamos los accesos del equipo y configuramos los dominios, certificados y rutas de cada aplicación."],
+      ["Comprobación", "Verificamos que los servicios arranquen, respondan por HTTPS y puedan acceder a los archivos que necesitan."]
+    ],
+    "question": "¿Necesitan mis claves para cotizar?",
+    "answer": "No. Indica la distribución de Linux, qué aplicación alojas y qué síntoma observas. Omite contraseñas, claves privadas y datos de clientes."
+  },
+  "despliegues": {
+    "summary": "Automatizamos la publicación de aplicaciones desde tu repositorio con Docker y Dokploy. Separamos la compilación, las pruebas y el paso a producción.",
+    "steps": [
+      ["Construcción de la imagen", "Identificamos dependencias y preparamos una imagen de Docker para ejecutar la aplicación en el servidor."],
+      ["Publicación desde Git", "Definimos qué rama alimenta cada entorno y configuramos las variables de ejecución fuera del repositorio."],
+      ["Verificación y retorno", "Comprobamos el estado del servicio después de publicar y documentamos cómo recuperar una versión anterior."]
+    ],
+    "question": "¿Cada cambio tiene que llegar a producción?",
+    "answer": "No. Podemos publicar primero en un entorno de prueba y reservar la salida a producción para cambios aprobados por tu equipo."
+  },
+  "pc": {
+    "summary": "Configuramos PCs y laptops de oficina, resolvemos fallos y planificamos el mantenimiento y la renovación de equipos por áreas.",
+    "question": "¿Cómo organizar el mantenimiento sin detener toda la oficina?",
+    "answer": "Agrupamos los equipos por sede, horario y función. Primero identificamos los puestos críticos y acordamos con cada área cuándo puede liberar sus computadoras. Para cotizar, indica la cantidad de equipos y los sistemas que usan."
+  }
+}

@@ -1,6 +1,7 @@
 {
   "nexode": {
-    "what": "Conectamos el repositorio de cada aplicación con sus servicios en la nube. El equipo puede seguir un despliegue en la web y revisar el resultado desde Orbit Mobile.",
+    "title": "Despliegues en la nube con IA",
+    "what": "Conectamos los repositorios con los servicios en la nube. El equipo sigue cada despliegue desde la web o desde Orbit Mobile.",
     "how": "La consola en Next.js consulta una API GraphQL en NestJS. Cada aplicación agrupa sus dependencias y el conector MCP permite a un agente operar sobre los proyectos que el usuario autoriza.",
     "features": [
       "Desplegar una aplicación desde su repositorio.",
@@ -21,6 +22,7 @@
     "url": "https://nexode.app"
   },
   "harkai": {
+    "title": "App de alertas vecinales en Perú",
     "what": "Creamos una app para que los vecinos en Perú puedan ubicar incidentes y saber qué ocurre en su zona. Cada aviso conserva el lugar y el momento del reporte.",
     "how": "La app en Flutter y el panel en Next.js comparten una API en Go. MongoDB guarda los reportes y MinIO almacena los archivos asociados. La ubicación determina qué avisos interesan a cada zona.",
     "features": [
@@ -40,6 +42,7 @@
     "url": "https://harkai.lat"
   },
   "save-the-date": {
+    "title": "Invitaciones de boda digitales",
     "what": "Reunimos la invitación de boda, los datos de la ceremonia y la recepción en una página que la pareja puede compartir con sus invitados.",
     "how": "Usamos Next.js para la invitación y una API en Go con MongoDB para la lista y las respuestas. La pareja y quien organiza la boda trabajan con la misma información al revisar la asistencia.",
     "features": [
@@ -57,7 +60,8 @@
     "url": "https://save.thedate.now"
   },
   "mapora": {
-    "what": "Desarrollamos un servicio que entiende tres formas de compartir una ubicación. Una app puede recibir una dirección escrita, unas coordenadas o el enlace que alguien envió por chat.",
+    "title": "API de direcciones y mapas",
+    "what": "Desarrollamos una API que interpreta direcciones, coordenadas y enlaces de mapas para que otras apps puedan ubicar un punto.",
     "how": "La API en Go reúne las búsquedas con Photon y los datos de OpenStreetMap. El visor usa Leaflet para que el equipo pueda comprobar el resultado antes de compartirlo o insertarlo en otra web.",
     "features": [
       "Obtener las coordenadas de una dirección y hacer la consulta inversa.",
@@ -75,6 +79,7 @@
     "url": "https://mapora.dev"
   },
   "leasy-ops": {
+    "title": "App para visitas de campo",
     "what": "Conectamos la app que usa el personal de campo durante una visita con el panel donde operaciones supervisa las solicitudes.",
     "how": "La app en Flutter prioriza ubicar la tarea y registrar avances desde el teléfono. El panel en Svelte permite revisar varias solicitudes. Django mantiene el estado que consultan ambos equipos.",
     "features": [
@@ -95,7 +100,8 @@
     "alt": "Auto en una carretera, imagen del acceso a Leasy Ops"
   },
   "bespire": {
-    "what": "Construimos un espacio donde las marcas pueden pedir trabajo creativo y seguir cada entrega con su equipo dedicado. Cada solicitud conserva sus referencias y el contexto del pedido.",
+    "title": "Plataforma de pedidos creativos",
+    "what": "Creamos un espacio donde las marcas envían referencias, piden trabajo creativo y revisan cada entrega con su equipo.",
     "how": "La web en Next.js se comunica con una API GraphQL en NestJS. Vinculamos las solicitudes al plan de créditos para que la marca pueda organizar el trabajo según su capacidad disponible.",
     "features": [
       "Consultar el plan de créditos.",
@@ -111,7 +117,8 @@
     "url": "https://bespire.com/"
   },
   "sheeplink": {
-    "what": "Desarrollamos una herramienta para que comunidades e iglesias organicen sus actividades. Un mismo encuentro puede reunir asistentes, voluntarios y varios equipos con turnos distintos.",
+    "title": "Gestión de turnos y asistencia",
+    "what": "Desarrollamos una app para que comunidades e iglesias organicen actividades, asignen turnos a voluntarios y registren la asistencia.",
     "how": "La API en Express y MongoDB da servicio al panel en React y a la app en Flutter. Los permisos distinguen a quien toma asistencia de quien coordina los equipos o administra la organización.",
     "features": [
       "Organizar personas por equipos y asignar turnos.",
@@ -130,7 +137,8 @@
     "url": "https://sheeplink.app"
   },
   "the-date": {
-    "what": "Creamos un editor de invitaciones para distintos tipos de eventos. Cada respuesta actualiza la información que usa el organizador para calcular cuántas personas asistirán.",
+    "title": "Gestión de invitados para eventos",
+    "what": "Creamos un editor de invitaciones para eventos. Cada respuesta actualiza el número de asistentes que ve el organizador.",
     "how": "Conectamos la página en Next.js con una API en Go y MongoDB. La invitación se comparte por WhatsApp y la respuesta queda vinculada a la lista del evento.",
     "features": [
       "Editar los detalles y las fotos de la invitación.",
@@ -147,6 +155,7 @@
     "url": "https://thedate.now"
   },
   "vidrios-veca": {
+    "title": "Catálogo de proyectos de vidrio",
     "what": "Diseñamos un catálogo para que los clientes de VECA en Lima puedan ver cómo queda una solución de vidrio instalada antes de contactar al equipo.",
     "how": "La web en Next.js y el panel editorial en React comparten una API en NestJS con MongoDB. Los permisos definen quién puede cambiar el contenido que ven los clientes. El sitio se despliega en Nexode con Docker y Cloudflare.",
     "features": [
@@ -167,7 +176,8 @@
     "url": "https://veca.com.pe"
   },
   "vitruko": {
-    "what": "Construimos una API que convierte enlaces públicos de tiendas en fichas de producto. El equipo que integra una tienda puede probar primero qué información publica esa página.",
+    "title": "API de datos de productos",
+    "what": "Construimos una API que convierte enlaces públicos de tiendas en fichas de producto y permite comprobar qué datos ofrece cada página.",
     "how": "El servicio en Go combina datos de Open Graph y JSON-LD en una respuesta JSON común. Cuando la tienda lo permite, completa variantes desde Shopify o VTEX. El inspector en React muestra los campos obtenidos.",
     "features": [
       "Probar una URL en el inspector.",
@@ -185,6 +195,7 @@
     "url": "https://vitruko.lat"
   },
   "api-sunat": {
+    "title": "Facturación electrónica en Perú",
     "what": "Creamos una integración para que un ERP o una tienda en Perú pueda emitir un comprobante con los datos de la venta que acaba de registrar.",
     "how": "La API REST recibe la operación y permite recuperar los documentos generados. Los webhooks notifican cambios de estado al sistema de origen. También hay una interfaz web y un conector MCP.",
     "features": [
@@ -203,6 +214,7 @@
     "url": "https://apisunat.net"
   },
   "umbral": {
+    "title": "Créditos con cuotas estacionales",
     "what": "Desarrollamos la API que ayuda a asesores de crédito en Perú a comparar una cuota fija con pagos adaptados a los meses de mayor y menor venta de un negocio.",
     "how": "Integramos en Go datos públicos de actividad económica por sector y región. El asesor contrasta esa referencia con la entrevista al cliente y revisa las dos propuestas en el mismo flujo.",
     "features": [
@@ -219,6 +231,7 @@
     "url": "https://umbral.cash"
   },
   "neurafunded": {
+    "title": "Panel de trading simulado",
     "what": "Conectamos la elección de una evaluación de futuros simulados con el pedido, el portal del trader y el panel de soporte.",
     "how": "El backend en Go aplica los objetivos y límites de la fase que corresponde a cada cuenta. La web usa Next.js y PostgreSQL guarda los datos de la operación. Probamos el flujo de pago en NMI Sandbox.",
     "features": [
@@ -237,7 +250,8 @@
     "url": "https://neurafunded.com"
   },
   "contahub": {
-    "what": "Estamos desarrollando una plataforma para estudios contables en Perú. El punto de partida es que un mismo equipo trabaja con varias empresas y necesita distinguir las obligaciones de cada RUC.",
+    "title": "Software para estudios contables",
+    "what": "Estamos desarrollando una plataforma para que los estudios contables de Perú organicen sus empresas y distingan las obligaciones de cada RUC.",
     "how": "El panel en Svelte consulta una API en Go con PostgreSQL. Organizamos la información por estudio y empresa. La automatización con SUNAT, las planillas y los recibos por honorarios forman parte de la hoja de ruta.",
     "features": [
       "Organizar las empresas de un estudio.",
@@ -254,7 +268,8 @@
     "url": "https://contahub.net"
   },
   "fundedhero": {
-    "what": "Diseñamos un comparador de cuentas de trading simulado para CFD. El reto era que una persona pudiera distinguir los objetivos de cada fase incluso en una pantalla pequeña.",
+    "title": "Comparador de cuentas simuladas",
+    "what": "Diseñamos un comparador de cuentas de trading simulado para CFD que permite revisar los objetivos de cada fase desde el móvil.",
     "how": "Implementamos el selector en WordPress con JavaScript y CSS. Mantuvimos los objetivos en una fila y separamos la pérdida diaria de la máxima. Así, al cambiar de cuenta, cada regla permanece en el mismo lugar.",
     "features": [
       "Acotar opciones mediante un cuestionario.",
@@ -270,6 +285,7 @@
     "alt": "Portada de FundedHero y selector de evaluaciones de CFD"
   },
   "fundedhero-futures": {
+    "title": "Planes de evaluación",
     "what": "Desarrollamos un selector que responde a una pregunta concreta. Si el trader supera la evaluación de futuros, ¿qué cambia en su cuenta?",
     "how": "Creamos dos vistas en WordPress con JavaScript y CSS. El selector conserva el plan y el tamaño de cuenta mientras cambia las reglas visibles. Así se puede comparar una condición sin volver a buscar la cuenta en otra tabla.",
     "features": [

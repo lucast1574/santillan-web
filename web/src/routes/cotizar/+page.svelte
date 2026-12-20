@@ -1,4 +1,5 @@
 <script>
+  import Seo from '#lib/Seo.svelte';
   import { CheckCircle, ArrowLeft } from '@lucide/svelte';
   import Brand from '#lib/Brand.svelte';
   import Arrow from '#lib/Arrow.svelte';
@@ -41,7 +42,7 @@
   }
 </script>
 
-<svelte:head><title>Pedir cotización · Santillan</title></svelte:head>
+<Seo title="Cotiza software, cloud y soporte empresarial | Santillan" description="Solicita una cotización para tu app, plataforma web, servidor o equipos de oficina. Describe lo que necesitas sin crear una cuenta." />
 <div class="relative isolate min-h-svh overflow-hidden">
   <Landscape />
   <div class="absolute inset-0 -z-1 bg-paper/45" aria-hidden="true"></div>

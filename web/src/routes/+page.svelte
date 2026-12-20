@@ -1,4 +1,7 @@
 <script>
+  import Seo from '#lib/Seo.svelte';
+  import { company } from '#lib/seo.js';
+  import { services } from '#lib/services.js';
   import Brand from '#lib/Brand.svelte';
   import Arrow from '#lib/Arrow.svelte';
 
@@ -24,16 +27,9 @@
   ];
 </script>
 
-<svelte:head>
-  <title>Santillan — Software, cloud y soporte técnico</title>
-  <meta name="description" content="Desarrollo de apps y plataformas web, infraestructura en AWS y Google Cloud, administración de servidores Linux y soporte técnico de PCs empresariales." />
-  <meta property="og:title" content="Santillan — Software, cloud y soporte técnico" />
-  <meta property="og:description" content="Desarrollo de software, administración de servidores y soporte de PCs empresariales." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://santillan.pro/" />
-  <meta property="og:image" content="https://santillan.pro/aurora.webp" />
-  <link rel="canonical" href="https://santillan.pro/" />
-</svelte:head>
+<Seo title="Desarrollo de software a medida en Perú | Santillan"
+  description="Creamos aplicaciones móviles y plataformas web en Lima, Perú. Gestionamos servidores Linux, AWS y Google Cloud y damos soporte a PCs empresariales."
+  entity={company} />
 
 <Welcome />
 <main id="contenido">
@@ -88,6 +84,14 @@
 </main>
 
 <footer class="shell">
+  <nav aria-label="Servicios de Santillan" class="mb-8 grid gap-5">
+    <h2 class="text-xl font-medium">Servicios para empresas</h2>
+    <div class="grid grid-cols-2 gap-x-6 gap-y-4 text-sm text-copy md:grid-cols-4">
+      {#each services as service}
+        <a class="hover:text-mint focus-visible:text-mint" href={'/servicios/' + service.slug + '/'}>{service.title}</a>
+      {/each}
+    </div>
+  </nav>
   <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-6">
     <Brand />
     <div class="flex flex-wrap gap-x-5 text-sm">

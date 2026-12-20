@@ -17,7 +17,8 @@
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
-    "@lucide/svelte": "^1.94.0"
+    "@lucide/svelte": "^1.94.0",
+    "embla-carousel": "^8.6.0"
   },
   "imports": {
     "#lib/*": "./src/lib/*"

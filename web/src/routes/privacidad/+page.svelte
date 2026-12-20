@@ -1,8 +1,9 @@
 <script>
+  import Seo from '#lib/Seo.svelte';
   import Brand from '#lib/Brand.svelte';
 </script>
 
-<svelte:head><title>Privacidad · Santillan</title></svelte:head>
+<Seo title="Privacidad y uso de datos | Santillan" description="Conoce qué datos usamos para responder cotizaciones, cómo vinculamos tu cuenta y cómo solicitar la eliminación de tu información." />
 <header class="shell py-4"><Brand /></header>
 <main id="contenido" class="shell py-12">
   <section class="cascade grid max-w-xl gap-6">

@@ -1,0 +1,53 @@
+<script>
+  import { ArrowLeft } from '@lucide/svelte';
+  import Seo from '#lib/Seo.svelte';
+  import { company } from '#lib/seo.js';
+  import Brand from '#lib/Brand.svelte';
+  import Arrow from '#lib/Arrow.svelte';
+  import ServiceScene from '#lib/ServiceScene.svelte';
+
+  let { data } = $props();
+</script>
+
+<Seo title={data.title + ' en Perú | Santillan'} description={data.summary}
+  entity={{ '@type': 'Service', name: data.title, description: data.summary, provider: company, areaServed: 'Perú' }} />
+
+<header class="shell flex items-center justify-between gap-4 py-5">
+  <Brand />
+  <a class="inline-flex min-h-11 items-center gap-2 hover:underline" href="/#servicios"><ArrowLeft size={18} /> Servicios</a>
+</header>
+<main id="contenido" class="shell grid gap-12 pt-8 pb-16 lg:grid-cols-2 lg:gap-16 lg:pt-16">
+  <div class="cascade grid content-start justify-items-start gap-6">
+    <p class="eyebrow">{data.area}</p>
+    <h1 class="display text-4xl sm:text-5xl lg:text-6xl">{data.title}</h1>
+    <p class="copy">{data.summary}</p>
+    <a class="button" href={'/cotizar/?servicio=' + data.id}>Pedir cotización <Arrow /></a>
+    <div class="mt-4 grid w-full gap-4">
+      <ServiceScene project={data.project} />
+      {#if data.project}
+        <p class="leading-relaxed text-copy">{data.detail}</p>
+        <a class="text-link" href={'/proyectos/' + data.project.slug + '/'}>Ver el caso de {data.project.name} <Arrow /></a>
+      {/if}
+    </div>
+  </div>
+  <div class="grid content-start gap-10">
+    <section class="grid gap-6">
+      <h2 class="display text-3xl">Qué incluye el servicio</h2>
+      <ol class="cascade grid gap-6">
+        {#each data.steps as [name, detail], i}
+          <li class="flex items-baseline gap-5 border-t border-line pt-4">
+            <span class="font-mono text-sm text-mint" aria-hidden="true">0{i+1}</span>
+            <div class="grid gap-2">
+              <h3 class="text-xl font-medium">{name}</h3>
+              <p class="leading-relaxed text-copy">{detail}</p>
+            </div>
+          </li>
+        {/each}
+      </ol>
+    </section>
+    <section class="grid gap-4 rounded-xl bg-panel p-6">
+      <h2 class="text-xl font-medium">{data.question}</h2>
+      <p class="leading-relaxed text-copy">{data.answer}</p>
+    </section>
+  </div>
+</main>
