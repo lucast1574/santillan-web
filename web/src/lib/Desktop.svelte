@@ -1,4 +1,5 @@
 <script>
+  import ContactEmail from '#lib/ContactEmail.svelte';
   import { onMount } from 'svelte';
   import { FolderOpen, Layers, Terminal, UserRound, Send, X, CornerDownLeft, Clock3 } from '@lucide/svelte';
   import Brand from './Brand.svelte';
@@ -99,7 +100,11 @@
         <Founder />
       {:else if active === 'Contacto'}
         <h3 class="text-3xl font-medium">¿En qué te ayudamos?</h3>
-        <p class="copy">Cuéntanos qué proyecto o problema técnico tienes para preparar una cotización. No necesitas una cuenta.</p>
+        <div class="grid gap-2">
+          <p class="copy">Escríbenos para consultar por un servicio o pedir soporte técnico.</p>
+          <ContactEmail />
+        </div>
+        <p class="text-copy">También puedes pedir una cotización sin crear una cuenta.</p>
         <a class="button" href="/cotizar/">Pedir cotización <Arrow /></a>
         <a class="text-link" href="/acceso/">Ya tengo cuenta</a>
       {:else if active === 'Terminal'}

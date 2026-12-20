@@ -1,4 +1,5 @@
 <script>
+  import ContactEmail from '#lib/ContactEmail.svelte';
   import { ArrowLeft } from '@lucide/svelte';
   import Seo from '#lib/Seo.svelte';
   import { company } from '#lib/seo.js';
@@ -21,7 +22,10 @@
     <p class="eyebrow">{data.area}</p>
     <h1 class="display text-4xl sm:text-5xl lg:text-6xl">{data.title}</h1>
     <p class="copy">{data.summary}</p>
-    <a class="button" href={'/cotizar/?servicio=' + data.id}>Pedir cotización <Arrow /></a>
+    <div class="flex flex-wrap items-center gap-5">
+      <a class="button" href={'/cotizar/?servicio=' + data.id}>Pedir cotización <Arrow /></a>
+      <ContactEmail subject={data.title} />
+    </div>
     <div class="mt-4 grid w-full gap-4">
       <ServiceScene project={data.project} />
       {#if data.project}

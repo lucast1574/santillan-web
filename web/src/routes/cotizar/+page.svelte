@@ -1,4 +1,5 @@
 <script>
+  import ContactEmail from '#lib/ContactEmail.svelte';
   import Seo from '#lib/Seo.svelte';
   import { CheckCircle, ArrowLeft } from '@lucide/svelte';
   import Brand from '#lib/Brand.svelte';
@@ -55,6 +56,7 @@
       <p class="eyebrow">Cotización sin registro</p>
       <h1 class="display text-5xl lg:text-7xl">{service ? service.name : 'Cuéntanos qué necesitas'}</h1>
       <p class="max-w-sm text-lg text-white">Revisaremos tu consulta y te contactaremos por correo o teléfono para definir el alcance y preparar una propuesta.</p>
+      <ContactEmail subject={service?.title ?? 'Solicitud de cotización'} />
     </div>
     {#if sent}
       <section class="reveal grid justify-items-start gap-5 rounded-2xl bg-panel p-7" role="status">

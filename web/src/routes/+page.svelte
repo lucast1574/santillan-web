@@ -1,4 +1,5 @@
 <script>
+  import ContactEmail from '#lib/ContactEmail.svelte';
   import Seo from '#lib/Seo.svelte';
   import { company } from '#lib/seo.js';
   import { services } from '#lib/services.js';
@@ -95,6 +96,7 @@
   <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-6">
     <Brand />
     <div class="flex flex-wrap gap-x-5 text-sm">
+      <ContactEmail />
       <a class="text-link" href="https://lucas.santillan.pro/">Lucas Santillan <Arrow external /></a>
       <a class="text-link" href="/privacidad/">Privacidad</a>
     </div>

@@ -1,4 +1,5 @@
 <script>
+  import ContactEmail from '#lib/ContactEmail.svelte';
   import { tick } from 'svelte';
   import { prefersReducedMotion } from 'svelte/motion';
   import { Check } from '@lucide/svelte';
@@ -65,6 +66,7 @@
     <div class="flex flex-wrap items-center gap-5">
       <a class="button" href={'/cotizar/?servicio=' + selected.id}>Pedir cotización <Arrow /></a>
       <a class="text-link" href={'/servicios/' + selected.slug + '/'}>Ver qué incluye <Arrow /></a>
+      <ContactEmail subject={selected.title} />
     </div>
   </div>
 </div>
