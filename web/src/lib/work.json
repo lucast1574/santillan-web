@@ -73,36 +73,42 @@
     "slug": "api-sunat",
     "name": "API SUNAT",
     "kind": "APIs",
-    "description": "Facturación electrónica para empresas en Perú"
+    "description": "Facturación electrónica para empresas en Perú",
+    "image": "/proyectos/api-sunat.webp"
   },
   {
     "slug": "umbral",
     "name": "Umbral",
     "kind": "Plataformas",
-    "description": "Cuotas de crédito ajustadas a las ventas de temporada"
+    "description": "Cuotas de crédito ajustadas a las ventas de temporada",
+    "image": "/proyectos/umbral.webp"
   },
   {
     "slug": "neurafunded",
     "name": "NeuraFunded",
     "kind": "Plataformas",
-    "description": "Evaluaciones de trading y panel de operaciones"
+    "description": "Evaluaciones de trading y panel de operaciones",
+    "image": "/proyectos/neurafunded.webp"
   },
   {
     "slug": "contahub",
     "name": "ContaHub",
     "kind": "Plataformas",
-    "description": "Gestión de empresas para estudios contables"
+    "description": "Gestión de empresas para estudios contables",
+    "image": "/proyectos/contahub.webp"
   },
   {
     "slug": "fundedhero",
     "name": "FundedHero",
     "kind": "Sitios web",
-    "description": "Comparador de cuentas de trading simulado"
+    "description": "Comparador de cuentas de trading simulado",
+    "image": "/proyectos/fundedhero.svg"
   },
   {
     "slug": "fundedhero-futures",
     "name": "FundedHero Futures",
     "kind": "Sitios web",
-    "description": "Selector de planes y reglas de evaluación"
+    "description": "Selector de planes y reglas de evaluación",
+    "image": "/proyectos/fundedhero-futures.webp"
   }
 ]

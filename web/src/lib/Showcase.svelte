@@ -8,7 +8,7 @@
   let atStart = $state(true);
   let atEnd = $state(false);
   const categories = ['Todos', ...new Set(projects.map(item => item.kind))];
-  let visible = $derived(projects.filter(item => expanded ? category === 'Todos' || item.kind === category : item.image));
+  let visible = $derived(projects.filter(item => category === 'Todos' || item.kind === category));
 
   function measure() {
     atStart = gallery.scrollLeft < 2;
@@ -50,15 +50,11 @@
   {/if}
   <div class={["gallery", { expanded }]} bind:this={gallery} onscroll={measure} bind:clientWidth={() => null, () => gallery && measure()}>
     {#each visible as item, i (item.slug)}
-      <a class="work" href={'https://lucas.santillan.pro/proyectos/' + item.slug}>
-        {#if item.image}
+      <a class="work" href={'/proyectos/' + item.slug + '/'}>
         <div class="preview">
           <img class={item.slug === 'leasy-ops' ? 'road' : ''} src={item.image} alt="" loading={i < 4 ? 'eager' : 'lazy'} />
         </div>
-        {:else}
-          <p class="border-t border-white/25 pt-5 text-sm text-[#77f3ce]">{item.kind}</p>
-        {/if}
-        <h3 class="mt-4 flex items-center gap-2 text-xl font-medium">{item.name} <Arrow external /></h3>
+        <h3 class="mt-4 flex items-center gap-2 text-xl font-medium">{item.name} <Arrow /></h3>
         <p class="mt-1 text-sm leading-relaxed text-[#b7cadc]">{item.description}</p>
       </a>
     {/each}

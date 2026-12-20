@@ -1,0 +1,287 @@
+{
+  "nexode": {
+    "what": "Conectamos el repositorio de cada aplicación con sus servicios en la nube. El equipo puede seguir un despliegue en la web y revisar el resultado desde Orbit Mobile.",
+    "how": "La consola en Next.js consulta una API GraphQL en NestJS. Cada aplicación agrupa sus dependencias y el conector MCP permite a un agente operar sobre los proyectos que el usuario autoriza.",
+    "features": [
+      "Desplegar una aplicación desde su repositorio.",
+      "Vincular bases de datos y almacenamiento.",
+      "Revisar despliegues desde iOS y Android."
+    ],
+    "tech": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "GraphQL",
+      "MongoDB",
+      "Docker",
+      "Cloudflare"
+    ],
+    "url": "https://nexode.app"
+  },
+  "harkai": {
+    "what": "Creamos una app para que los vecinos en Perú puedan ubicar incidentes y saber qué ocurre en su zona. Cada aviso conserva el lugar y el momento del reporte.",
+    "how": "La app en Flutter y el panel en Next.js comparten una API en Go. MongoDB guarda los reportes y MinIO almacena los archivos asociados. La ubicación determina qué avisos interesan a cada zona.",
+    "features": [
+      "Publicar un incidente en el mapa.",
+      "Recibir alertas del área elegida.",
+      "Confirmar lo que otros vecinos han reportado."
+    ],
+    "tech": [
+      "Flutter",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Go",
+      "MongoDB",
+      "MinIO"
+    ],
+    "url": "https://harkai.lat"
+  },
+  "save-the-date": {
+    "what": "Reunimos la invitación de boda, los datos de la ceremonia y la recepción en una página que la pareja puede compartir con sus invitados.",
+    "how": "Usamos Next.js para la invitación y una API en Go con MongoDB para la lista y las respuestas. La pareja y quien organiza la boda trabajan con la misma información al revisar la asistencia.",
+    "features": [
+      "Personalizar el diseño y la galería de fotos.",
+      "Consultar cuándo y dónde será cada parte de la boda.",
+      "Confirmar asistencia y revisar las respuestas."
+    ],
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Go",
+      "MongoDB"
+    ],
+    "url": "https://save.thedate.now"
+  },
+  "mapora": {
+    "what": "Desarrollamos un servicio que entiende tres formas de compartir una ubicación. Una app puede recibir una dirección escrita, unas coordenadas o el enlace que alguien envió por chat.",
+    "how": "La API en Go reúne las búsquedas con Photon y los datos de OpenStreetMap. El visor usa Leaflet para que el equipo pueda comprobar el resultado antes de compartirlo o insertarlo en otra web.",
+    "features": [
+      "Obtener las coordenadas de una dirección y hacer la consulta inversa.",
+      "Resolver enlaces de Google Maps.",
+      "Administrar claves y consultar el consumo de la API."
+    ],
+    "tech": [
+      "Go",
+      "React",
+      "PostgreSQL",
+      "Leaflet",
+      "Firebase",
+      "Stripe"
+    ],
+    "url": "https://mapora.dev"
+  },
+  "leasy-ops": {
+    "what": "Conectamos la app que usa el personal de campo durante una visita con el panel donde operaciones supervisa las solicitudes.",
+    "how": "La app en Flutter prioriza ubicar la tarea y registrar avances desde el teléfono. El panel en Svelte permite revisar varias solicitudes. Django mantiene el estado que consultan ambos equipos.",
+    "features": [
+      "Acceder con una cuenta corporativa autorizada.",
+      "Consultar una visita y registrar su avance.",
+      "Supervisar el estado de las solicitudes desde la web."
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Svelte",
+      "JavaScript",
+      "Python",
+      "Django"
+    ],
+    "url": "https://opps-app.leasyauto.com/#/login",
+    "linkLabel": "Ver inicio de sesión",
+    "alt": "Auto en una carretera, imagen del acceso a Leasy Ops"
+  },
+  "bespire": {
+    "what": "Construimos un espacio donde las marcas pueden pedir trabajo creativo y seguir cada entrega con su equipo dedicado. Cada solicitud conserva sus referencias y el contexto del pedido.",
+    "how": "La web en Next.js se comunica con una API GraphQL en NestJS. Vinculamos las solicitudes al plan de créditos para que la marca pueda organizar el trabajo según su capacidad disponible.",
+    "features": [
+      "Consultar el plan de créditos.",
+      "Enviar un pedido con referencias y detalles de la entrega.",
+      "Seguir el avance de cada proyecto creativo."
+    ],
+    "tech": [
+      "NestJS",
+      "Next.js",
+      "Node.js",
+      "GraphQL"
+    ],
+    "url": "https://bespire.com/"
+  },
+  "sheeplink": {
+    "what": "Desarrollamos una herramienta para que comunidades e iglesias organicen sus actividades. Un mismo encuentro puede reunir asistentes, voluntarios y varios equipos con turnos distintos.",
+    "how": "La API en Express y MongoDB da servicio al panel en React y a la app en Flutter. Los permisos distinguen a quien toma asistencia de quien coordina los equipos o administra la organización.",
+    "features": [
+      "Organizar personas por equipos y asignar turnos.",
+      "Registrar la asistencia a un encuentro.",
+      "Gestionar inscripciones a cursos y actividades."
+    ],
+    "tech": [
+      "Flutter",
+      "TypeScript",
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "url": "https://sheeplink.app"
+  },
+  "the-date": {
+    "what": "Creamos un editor de invitaciones para distintos tipos de eventos. Cada respuesta actualiza la información que usa el organizador para calcular cuántas personas asistirán.",
+    "how": "Conectamos la página en Next.js con una API en Go y MongoDB. La invitación se comparte por WhatsApp y la respuesta queda vinculada a la lista del evento.",
+    "features": [
+      "Editar los detalles y las fotos de la invitación.",
+      "Compartir la página con los invitados.",
+      "Revisar las confirmaciones y los cupos."
+    ],
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Go",
+      "MongoDB"
+    ],
+    "url": "https://thedate.now"
+  },
+  "vidrios-veca": {
+    "what": "Diseñamos un catálogo para que los clientes de VECA en Lima puedan ver cómo queda una solución de vidrio instalada antes de contactar al equipo.",
+    "how": "La web en Next.js y el panel editorial en React comparten una API en NestJS con MongoDB. Los permisos definen quién puede cambiar el contenido que ven los clientes. El sitio se despliega en Nexode con Docker y Cloudflare.",
+    "features": [
+      "Consultar los servicios de instalación.",
+      "Explorar fotografías de obras terminadas.",
+      "Actualizar proyectos y gestionar usuarios desde el panel."
+    ],
+    "tech": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "MongoDB",
+      "Docker",
+      "Cloudflare"
+    ],
+    "url": "https://veca.com.pe"
+  },
+  "vitruko": {
+    "what": "Construimos una API que convierte enlaces públicos de tiendas en fichas de producto. El equipo que integra una tienda puede probar primero qué información publica esa página.",
+    "how": "El servicio en Go combina datos de Open Graph y JSON-LD en una respuesta JSON común. Cuando la tienda lo permite, completa variantes desde Shopify o VTEX. El inspector en React muestra los campos obtenidos.",
+    "features": [
+      "Probar una URL en el inspector.",
+      "Consultar nombre, imágenes, precio y disponibilidad cuando existen.",
+      "Gestionar claves y revisar el historial de consultas."
+    ],
+    "tech": [
+      "Go",
+      "React",
+      "PostgreSQL",
+      "Firebase",
+      "Stripe",
+      "GSAP"
+    ],
+    "url": "https://vitruko.lat"
+  },
+  "api-sunat": {
+    "what": "Creamos una integración para que un ERP o una tienda en Perú pueda emitir un comprobante con los datos de la venta que acaba de registrar.",
+    "how": "La API REST recibe la operación y permite recuperar los documentos generados. Los webhooks notifican cambios de estado al sistema de origen. También hay una interfaz web y un conector MCP.",
+    "features": [
+      "Emitir facturas, boletas y notas de crédito o débito.",
+      "Generar guías de remisión.",
+      "Descargar el PDF, el XML y la constancia de recepción."
+    ],
+    "tech": [
+      "Next.js",
+      "React",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "MCP"
+    ],
+    "url": "https://apisunat.net"
+  },
+  "umbral": {
+    "what": "Desarrollamos la API que ayuda a asesores de crédito en Perú a comparar una cuota fija con pagos adaptados a los meses de mayor y menor venta de un negocio.",
+    "how": "Integramos en Go datos públicos de actividad económica por sector y región. El asesor contrasta esa referencia con la entrevista al cliente y revisa las dos propuestas en el mismo flujo.",
+    "features": [
+      "Identificar meses de mayor o menor actividad.",
+      "Comparar dos calendarios de pago para el mismo negocio.",
+      "Revisar el cronograma con el cliente y el comité de crédito."
+    ],
+    "tech": [
+      "Go",
+      "MongoDB",
+      "Python",
+      "React"
+    ],
+    "url": "https://umbral.cash"
+  },
+  "neurafunded": {
+    "what": "Conectamos la elección de una evaluación de futuros simulados con el pedido, el portal del trader y el panel de soporte.",
+    "how": "El backend en Go aplica los objetivos y límites de la fase que corresponde a cada cuenta. La web usa Next.js y PostgreSQL guarda los datos de la operación. Probamos el flujo de pago en NMI Sandbox.",
+    "features": [
+      "Elegir una evaluación y revisar el pedido.",
+      "Consultar las condiciones de la fase actual.",
+      "Revisar evaluaciones y atender solicitudes de soporte."
+    ],
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Go",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "url": "https://neurafunded.com"
+  },
+  "contahub": {
+    "what": "Estamos desarrollando una plataforma para estudios contables en Perú. El punto de partida es que un mismo equipo trabaja con varias empresas y necesita distinguir las obligaciones de cada RUC.",
+    "how": "El panel en Svelte consulta una API en Go con PostgreSQL. Organizamos la información por estudio y empresa. La automatización con SUNAT, las planillas y los recibos por honorarios forman parte de la hoja de ruta.",
+    "features": [
+      "Organizar las empresas de un estudio.",
+      "Identificar el RUC con el que se está trabajando.",
+      "Consultar los planes disponibles en el sitio público."
+    ],
+    "tech": [
+      "Go",
+      "Svelte",
+      "JavaScript",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "url": "https://contahub.net"
+  },
+  "fundedhero": {
+    "what": "Diseñamos un comparador de cuentas de trading simulado para CFD. El reto era que una persona pudiera distinguir los objetivos de cada fase incluso en una pantalla pequeña.",
+    "how": "Implementamos el selector en WordPress con JavaScript y CSS. Mantuvimos los objetivos en una fila y separamos la pérdida diaria de la máxima. Así, al cambiar de cuenta, cada regla permanece en el mismo lugar.",
+    "features": [
+      "Acotar opciones mediante un cuestionario.",
+      "Comparar los objetivos de ambas fases.",
+      "Revisar el precio, el descuento y la cantidad antes de comprar."
+    ],
+    "tech": [
+      "WordPress",
+      "JavaScript",
+      "CSS"
+    ],
+    "url": "https://fundedhero.com/",
+    "alt": "Ejemplo de objetivos de evaluación del 8 % y el 5 % en fases separadas"
+  },
+  "fundedhero-futures": {
+    "what": "Desarrollamos un selector que responde a una pregunta concreta. Si el trader supera la evaluación de futuros, ¿qué cambia en su cuenta?",
+    "how": "Creamos dos vistas en WordPress con JavaScript y CSS. El selector conserva el plan y el tamaño de cuenta mientras cambia las reglas visibles. Así se puede comparar una condición sin volver a buscar la cuenta en otra tabla.",
+    "features": [
+      "Elegir un plan y un tamaño de cuenta.",
+      "Alternar entre evaluación y cuenta fondeada.",
+      "Consultar los límites de contratos mini y micro."
+    ],
+    "tech": [
+      "WordPress",
+      "JavaScript",
+      "CSS"
+    ],
+    "url": "https://fundedherofutures.com/"
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="Arial, sans-serif" fill="#fff">
+  <title>FundedHero — Ejemplo de evaluación en dos fases</title>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#3a3420" fill="none"/>
+    </pattern>
+  </defs>
+  <path fill="#15140f" d="M0 0h960v640H0z"/>
+  <path fill="url(#grid)" d="M0 0h960v640H0z"/>
+  <text x="74" y="100" font-size="48" font-weight="700">FundedHero</text>
+  <text x="74" y="169" font-size="36" fill="#ffe488">Objetivos de una evaluación Hero</text>
+  <g font-weight="700" font-size="82">
+    <text x="74" y="305">8 %</text><text x="74" y="481">5 %</text>
+  </g>
+  <path d="M78 350H882M78 526H882" stroke="#393527" stroke-width="32"/>
+  <path d="M78 350H882M78 526H581" stroke="#ffdc58" stroke-width="32"/>
+  <g font-size="32"><text x="275" y="300">Primera fase</text><text x="275" y="476">Segunda fase</text></g>
+</svg>

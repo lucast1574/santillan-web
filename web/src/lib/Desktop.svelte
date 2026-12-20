@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { FolderOpen, Layers, Terminal, UserRound, Send, X, ArrowUpRight, Clock3 } from '@lucide/svelte';
+  import { FolderOpen, Layers, Terminal, UserRound, Send, X, ArrowRight, Clock3 } from '@lucide/svelte';
   import Brand from './Brand.svelte';
   import Landscape from './Landscape.svelte';
   import Arrow from './Arrow.svelte';
@@ -83,8 +83,8 @@
       {#if active === 'Proyectos'}
         <div class="grid gap-2 sm:grid-cols-2">
           {#each projects as item}
-            <a class="flex min-h-12 items-center gap-3 rounded-lg px-3 hover:bg-tint focus-visible:bg-tint" href={'https://lucas.santillan.pro/proyectos/' + item.slug}>
-              <FolderOpen size={20} class="text-mint" />{item.name}<ArrowUpRight class="ml-auto" size={16} />
+            <a class="flex min-h-12 items-center gap-3 rounded-lg px-3 hover:bg-tint focus-visible:bg-tint" href={'/proyectos/' + item.slug + '/'}>
+              <FolderOpen size={20} class="text-mint" />{item.name}<ArrowRight class="ml-auto" size={16} />
             </a>
           {/each}
         </div>
