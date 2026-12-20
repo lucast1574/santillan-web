@@ -7,9 +7,9 @@
 </script>
 
 <svelte:head>
-  <title>Santillán — Diseño y desarrollo de software</title>
+  <title>Santillan — Diseño y desarrollo de software</title>
   <meta name="description" content="Diseñamos y desarrollamos apps, plataformas web y herramientas internas para equipos que están lanzando un producto o quieren simplificar su operación." />
-  <meta property="og:title" content="Santillán — Diseño y desarrollo de software" />
+  <meta property="og:title" content="Santillan — Diseño y desarrollo de software" />
   <meta property="og:description" content="Diseño y desarrollo de aplicaciones, plataformas web y herramientas internas." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://santillan.pro/" />
@@ -56,7 +56,7 @@
   <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-6">
     <Brand />
     <div class="flex flex-wrap gap-x-5 text-sm">
-      <a class="text-link" href="https://lucas.santillan.pro/">Lucas Santillán <Arrow external /></a>
+      <a class="text-link" href="https://lucas.santillan.pro/">Lucas Santillan <Arrow external /></a>
       <a class="text-link" href="/privacidad/">Privacidad</a>
     </div>
   </div>

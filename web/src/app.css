@@ -31,7 +31,6 @@
 
 @layer components {
   .shell { @apply mx-auto w-full max-w-[1280px] px-5 md:px-10 lg:px-14; }
-  .brand { @apply inline-flex min-h-11 shrink-0 items-center gap-2.5 text-xl font-semibold; }
   .skip { @apply absolute left-4 top-2 z-20 -translate-y-20 bg-ink px-4 py-2 text-paper focus:translate-y-0; }
   .button { @apply inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-lg bg-mint px-5 py-2.5 text-center font-semibold text-paper hover:bg-mint-dark focus-visible:bg-mint-dark; }
   .secondary { @apply bg-tint text-ink hover:bg-line focus-visible:bg-line; }

@@ -83,7 +83,7 @@
 </script>
 
 <svelte:head>
-  <title>{admin ? 'Solicitudes' : 'Mis proyectos'} · Santillán</title>
+  <title>{admin ? 'Solicitudes' : 'Mis proyectos'} · Santillan</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 

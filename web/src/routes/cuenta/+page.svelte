@@ -53,7 +53,7 @@
 </script>
 
 <svelte:head>
-  <title>Mi cuenta · Santillán</title>
+  <title>Mi cuenta · Santillan</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 <div class="bg-[#101d2c] text-paper"><PortalHeader {account} current="account" /></div>

@@ -10,10 +10,10 @@
 </script>
 
 <svelte:head>
-  <title>{project.name} — Proyectos de Santillán</title>
+  <title>{project.name} — Proyectos de Santillan</title>
   <meta name="description" content={detail.what} />
   <link rel="canonical" href={canonical} />
-  <meta property="og:title" content={project.name + ' — Santillán'} />
+  <meta property="og:title" content={project.name + ' — Santillan'} />
   <meta property="og:description" content={detail.what} />
   <meta property="og:type" content="article" />
   <meta property="og:url" content={canonical} />

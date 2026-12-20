@@ -1,4 +1,4 @@
-# Santillán
+# Santillan
 
 Landing y portal de solicitudes. SvelteKit y Tailwind generan las páginas estáticas. El mismo servicio Go publica las páginas y la API, con cuentas, sesiones y solicitudes en Postgres.
 

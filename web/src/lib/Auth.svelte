@@ -29,7 +29,7 @@
 </script>
 
 <svelte:head>
-  <title>{signup ? 'Crea tu cuenta' : 'Accede a tu cuenta'} · Santillán</title>
+  <title>{signup ? 'Crea tu cuenta' : 'Accede a tu cuenta'} · Santillan</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 

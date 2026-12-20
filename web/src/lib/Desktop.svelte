@@ -94,7 +94,7 @@
         {/each}
         <a class="button" href="/registro/">Crear solicitud <Arrow /></a>
       {:else if active === 'Fundador'}
-        <h3 class="text-3xl font-medium">Lucas Santillán</h3>
+        <h3 class="text-3xl font-medium">Lucas Santillan</h3>
         <p class="copy">Desarrollador de software en Perú. He trabajado en productos de infraestructura, aplicaciones móviles y plataformas para equipos de operaciones.</p>
         <a class="text-link" href="https://lucas.santillan.pro/">Ver mi trayectoria <Arrow external /></a>
       {:else if active === 'Contacto'}
@@ -104,10 +104,13 @@
         <a class="text-link" href="/acceso/">Ya tengo cuenta</a>
       {:else if active === 'Terminal'}
         <div class="grid gap-5 font-mono text-sm">
-          <p>Escribe proyectos, servicios, fundador o contacto para abrir una ventana.</p>
+          <div class="flex items-center gap-4">
+            <img class="size-14 shrink-0 motion-safe:hover:-rotate-12 motion-safe:transition-transform" src="/buho.svg" alt="Búho de Santillan" />
+            <p>Escribe proyectos, servicios, fundador o contacto para abrir una ventana.</p>
+          </div>
           <form onsubmit={execute} class="flex flex-wrap items-center gap-2">
             <label for="cmd" class="text-mint">visitante@santillan:~$</label>
-            <input id="cmd" class="min-w-24 flex-1 rounded px-2 py-3" bind:value={command} autocomplete="off" aria-label="Comando" />
+            <input id="cmd" class="min-w-28 flex-1 rounded bg-paper px-3 py-3 focus-visible:bg-tint" placeholder="Comando" bind:value={command} autocomplete="off" aria-label="Comando" />
             <button class="button secondary">Ejecutar</button>
           </form>
           <p role="status">{output}</p>
