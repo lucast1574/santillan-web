@@ -78,8 +78,8 @@
         <span><app.icon size={26} strokeWidth={1.7} /></span>{app.name}
       </button>
     {/each}
-    <a href="https://lucas.santillan.pro/Lucas-Santillan-es.pdf" target="_blank" rel="noopener noreferrer"
-      aria-label="Ver CV de Lucas Santillan en español (PDF en otra pestaña)">
+    <a href="https://lucas.santillan.pro/" target="_blank" rel="noopener noreferrer"
+      aria-label="Ver CV de Lucas Santillan en su portafolio (otra pestaña)">
       <span><FileText size={26} strokeWidth={1.7} /></span>Ver CV
     </a>
   </nav>
