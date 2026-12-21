@@ -43,6 +43,12 @@
     --effect: sant-shadow 4s ease-in-out;
   }
   [data-project="nexode"]::before { background:#010f0d; }
+  [data-project="contahub"] { background:#dff5ed; --motion: sant-guard 4.6s; }
+  [data-project="contahub"]::before, [data-project="contahub"]::after {
+    content:""; width:16%; aspect-ratio:4/9; background:url('/iconos/soles.svg') center/contain no-repeat;
+  }
+  [data-project="contahub"]::before { left:11%; translate:0 10%; }
+  [data-project="contahub"]::after { right:12%; width:13%; translate:0 -9%; }
   [data-project="cateyes"] { background:#f7e9e5; --motion: sant-guard 4.6s; }
   [data-project="cateyes"] img { border-radius:50%; }
   [data-project="cateyes"]::before {
