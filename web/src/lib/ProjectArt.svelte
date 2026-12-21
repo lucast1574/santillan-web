@@ -67,6 +67,15 @@
   }
   .balance span:last-child { background:linear-gradient(#abffe1,#37b89c); }
   .balance :global(svg) { position:absolute; bottom:calc(100% + 4px); left:50%; translate:-50% 0; }
+  [data-project="alternative"] {
+    background:linear-gradient(130deg,#19191b 54%,#ff6527 54%);
+    --motion:sant-balance-lift 4s;
+  }
+  [data-project="alternative"]::before {
+    content:""; inset:0 -55%; transform:skewX(-40deg);
+    background:repeating-linear-gradient(90deg,transparent 0 19px,#ffffff30 19px 21px);
+    --effect:sant-stripes 4s linear;
+  }
   [data-project="cateyes"] { background:#f7e9e5; --motion: sant-guard 4.6s; }
   [data-project="cateyes"] img { border-radius:50%; }
   [data-project="cateyes"]::before {
@@ -127,6 +136,7 @@
   @media (prefers-reduced-motion:no-preference) {
     .visible .balance span:not(:last-child) { animation:balance-bars 4s ease-in-out infinite; }
     @keyframes balance-bars { 0%,70%,100% { transform:scaleY(1); } 35% { transform:scaleY(.52); } }
+    @keyframes -global-sant-stripes { to { translate:21px 0; } }
     @keyframes -global-sant-balance-lift { 50% { translate:0 -4px; } }
     .visible .mark { animation:var(--motion) ease-in-out infinite; }
     .visible::before, .visible::after { animation:var(--effect, none) infinite; }

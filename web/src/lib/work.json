@@ -21,6 +21,13 @@
     "image": "/proyectos/contahub.webp"
   },
   {
+    "slug": "alternative",
+    "name": "Alternative",
+    "kind": "Plataformas",
+    "description": "Compra y venta de PCs y componentes de segunda mano en Perú",
+    "image": "/proyectos/alternative.webp"
+  },
+  {
     "slug": "save-the-date",
     "name": "Save the Date",
     "kind": "Aplicaciones",

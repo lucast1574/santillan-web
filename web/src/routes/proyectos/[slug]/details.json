@@ -314,5 +314,22 @@
       "React"
     ],
     "url": "https://cateyeslens.com/pe"
+  },
+  "alternative": {
+    "title": "Un mercado de segunda mano para PCs y componentes",
+    "what": "Quien quiere vender una pieza puede pedir una oferta a la tienda o fijar su propio precio y publicar un anuncio. Los compradores encuentran equipos y componentes en un mismo catálogo.",
+    "how": "La tienda y la API usan Next.js y comparten las reglas de venta. PostgreSQL guarda los anuncios y pedidos. El panel del vendedor muestra la comisión y el importe que queda por cobrar tras confirmar la entrega.",
+    "features": [
+      "Buscar por producto o marca y consultar el stock.",
+      "Enviar fotos y describir el estado de una pieza para recibir una oferta.",
+      "Publicar artículos y consultar las ganancias de cada venta.",
+      "Solicitar el armado de una PC según el presupuesto en soles."
+    ],
+    "tech": [
+      "Next.js",
+      "React",
+      "PostgreSQL"
+    ],
+    "url": "https://alternative.lat/"
   }
 }
