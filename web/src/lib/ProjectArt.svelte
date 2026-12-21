@@ -16,8 +16,13 @@
 
 <div bind:this={frame} class={['preview', { visible, compact, 'scroll-in': !compact }]} data-project={slug} aria-hidden="true">
   {#if slug === 'contahub'}
-    <span class="ledger"><DollarSign size={24}/></span>
-    <span class="ledger credit"><DollarSign size={24}/></span>
+    <div class="balance">
+      {#each [32, 53, 44, 72, 100] as height, index}
+        <span style:height={height + '%'} style:animation-delay={index * 140 + 'ms'}>
+          {#if height === 100}<DollarSign size={compact ? 15 : 19} />{/if}
+        </span>
+      {/each}
+    </div>
   {:else if charts.includes(slug)}
     <svg viewBox="0 0 300 100" preserveAspectRatio="none">
       <path d="M-6 82 28 66 52 72 83 40 105 54 128 36 162 65 184 55 206 65 240 22 267 36 310 5" pathLength="100" />
@@ -47,16 +52,21 @@
     --effect: sant-shadow 4s ease-in-out;
   }
   [data-project="nexode"]::before { background:#010f0d; }
-  [data-project="contahub"] { background:#dff5ed; --motion: sant-guard 4.6s; }
-  .ledger { position:absolute; display:grid; justify-items:center; gap:6px; width:17%; left:8%; color:#21756a; }
-  .credit { left:auto; right:8%; }
-  .ledger::after {
-    content:""; width:100%; height:12px; opacity:.55;
-    border-top:2px solid; background-repeat:no-repeat;
-    background-image:linear-gradient(currentColor 0 0),linear-gradient(currentColor 0 0);
-    background-size:65% 2px,100% 2px; background-position:left bottom,left 3px;
+  [data-project="contahub"] {
+    background:radial-gradient(ellipse at 28% 65%,#13666380,transparent 68%),linear-gradient(125deg,#112f39,#0b1722);
+    --motion:sant-balance-lift 5s;
   }
-  .compact .ledger { margin-bottom:43%; }
+  [data-project="contahub"] .mark { grid-area:1/1; justify-self:start; margin-left:17%; }
+  .balance {
+    grid-area:1/1; justify-self:end; margin-right:16%; width:32%; aspect-ratio:1.9;
+    display:flex; align-items:end; justify-content:space-between; color:#91f5d5;
+  }
+  .balance span {
+    position:relative; width:15%; border-radius:3px 3px 1px 1px; transform-origin:bottom;
+    background:linear-gradient(#57cfb9,#1c706e);
+  }
+  .balance span:last-child { background:linear-gradient(#abffe1,#37b89c); }
+  .balance :global(svg) { position:absolute; bottom:calc(100% + 4px); left:50%; translate:-50% 0; }
   [data-project="cateyes"] { background:#f7e9e5; --motion: sant-guard 4.6s; }
   [data-project="cateyes"] img { border-radius:50%; }
   [data-project="cateyes"]::before {
@@ -115,11 +125,9 @@
   .preview > svg { position:absolute; width:100%; height:64%; fill:none; stroke:currentColor; stroke-width:1.6; opacity:.38; }
 
   @media (prefers-reduced-motion:no-preference) {
-    .visible .ledger { animation:post-entry 4s ease-in-out infinite; }
-    .visible .ledger::after { transform-origin:left; animation:write-row 4s ease-in-out infinite; }
-    .visible .credit, .visible .credit::after { animation-delay:-2s; }
-    @keyframes post-entry { 50% { transform:translateY(-10px); } }
-    @keyframes write-row { 0%,100% { scale:.45 1; opacity:.28; } 45%,75% { scale:1; opacity:.8; } }
+    .visible .balance span:not(:last-child) { animation:balance-bars 4s ease-in-out infinite; }
+    @keyframes balance-bars { 0%,70%,100% { transform:scaleY(1); } 35% { transform:scaleY(.52); } }
+    @keyframes -global-sant-balance-lift { 50% { translate:0 -4px; } }
     .visible .mark { animation:var(--motion) ease-in-out infinite; }
     .visible::before, .visible::after { animation:var(--effect, none) infinite; }
     .visible > svg path { stroke-dasharray:100; animation:sant-chart 6s ease-in-out infinite; }
