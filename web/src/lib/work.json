@@ -14,13 +14,6 @@
     "image": "/proyectos/harkai.webp"
   },
   {
-    "slug": "cateyes",
-    "name": "CATEYES",
-    "kind": "Sitios web",
-    "description": "Tienda de lentes de contacto de color con y sin medida",
-    "image": "/proyectos/cateyes.webp"
-  },
-  {
     "slug": "save-the-date",
     "name": "Save the Date",
     "kind": "Aplicaciones",
@@ -68,6 +61,13 @@
     "kind": "Sitios web",
     "description": "Catálogo de servicios y proyectos de vidrio",
     "image": "/proyectos/vidrios-veca.webp"
+  },
+  {
+    "slug": "cateyes",
+    "name": "CATEYES",
+    "kind": "Sitios web",
+    "description": "Tienda de lentes de contacto de color con y sin medida",
+    "image": "/proyectos/cateyes.webp"
   },
   {
     "slug": "vitruko",
