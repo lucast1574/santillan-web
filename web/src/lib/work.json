@@ -14,6 +14,13 @@
     "image": "/proyectos/harkai.webp"
   },
   {
+    "slug": "contahub",
+    "name": "ContaHub",
+    "kind": "Plataformas",
+    "description": "Gestión de empresas para estudios contables",
+    "image": "/proyectos/contahub.webp"
+  },
+  {
     "slug": "save-the-date",
     "name": "Save the Date",
     "kind": "Aplicaciones",
@@ -96,13 +103,6 @@
     "kind": "Plataformas",
     "description": "Evaluaciones de trading y panel de operaciones",
     "image": "/proyectos/neurafunded.webp"
-  },
-  {
-    "slug": "contahub",
-    "name": "ContaHub",
-    "kind": "Plataformas",
-    "description": "Gestión de empresas para estudios contables",
-    "image": "/proyectos/contahub.webp"
   },
   {
     "slug": "fundedhero",
