@@ -299,5 +299,20 @@
       "CSS"
     ],
     "url": "https://fundedherofutures.com/"
+  },
+  "cateyes": {
+    "title": "Lentes de contacto de color en Perú",
+    "what": "La tienda permite comparar cómo se ve cada tono en ojos oscuros y elegir lentes con o sin medida.",
+    "how": "El catálogo en Next.js organiza los lentes por color y efecto. Cada ficha muestra fotos reales y permite elegir la medida antes de añadir el producto a la bolsa.",
+    "features": [
+      "Filtrar por tono y efecto.",
+      "Elegir lentes con medida para miopía.",
+      "Combinar dos pares en «Arma tu dúo»."
+    ],
+    "tech": [
+      "Next.js",
+      "React"
+    ],
+    "url": "https://cateyeslens.com/pe"
   }
 }

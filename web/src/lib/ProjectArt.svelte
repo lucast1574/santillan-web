@@ -43,6 +43,13 @@
     --effect: sant-shadow 4s ease-in-out;
   }
   [data-project="nexode"]::before { background:#010f0d; }
+  [data-project="cateyes"] { background:#f7e9e5; --motion: sant-guard 4.6s; }
+  [data-project="cateyes"] img { border-radius:50%; }
+  [data-project="cateyes"]::before {
+    content:""; width:43%; aspect-ratio:1; border-radius:50%; border:1px solid #69203a40;
+    background:repeating-conic-gradient(#81294742 0deg 1deg,transparent 1deg 6deg);
+    mask:radial-gradient(closest-side,transparent 72%,black 100%); --effect: sant-spin 36s linear;
+  }
   [data-project="harkai"] { background:#021931; --motion: sant-guard 3.8s; }
   [data-project="harkai"]::before, [data-project="harkai"]::after {
     content:""; width:33%; aspect-ratio:1; border-radius:50%; border:1px solid #59e692;
