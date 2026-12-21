@@ -1,4 +1,5 @@
 <script>
+  import { DollarSign } from '@lucide/svelte';
   import { onMount } from 'svelte';
 
   let { slug, eager, compact = false } = $props();
@@ -14,7 +15,10 @@
 </script>
 
 <div bind:this={frame} class={['preview', { visible, compact, 'scroll-in': !compact }]} data-project={slug} aria-hidden="true">
-  {#if charts.includes(slug)}
+  {#if slug === 'contahub'}
+    <span class="ledger"><DollarSign size={24}/></span>
+    <span class="ledger credit"><DollarSign size={24}/></span>
+  {:else if charts.includes(slug)}
     <svg viewBox="0 0 300 100" preserveAspectRatio="none">
       <path d="M-6 82 28 66 52 72 83 40 105 54 128 36 162 65 184 55 206 65 240 22 267 36 310 5" pathLength="100" />
     </svg>
@@ -44,11 +48,15 @@
   }
   [data-project="nexode"]::before { background:#010f0d; }
   [data-project="contahub"] { background:#dff5ed; --motion: sant-guard 4.6s; }
-  [data-project="contahub"]::before, [data-project="contahub"]::after {
-    content:""; width:16%; aspect-ratio:4/9; background:url('/iconos/soles.svg') center/contain no-repeat;
+  .ledger { position:absolute; display:grid; justify-items:center; gap:6px; width:17%; left:8%; color:#21756a; }
+  .credit { left:auto; right:8%; }
+  .ledger::after {
+    content:""; width:100%; height:12px; opacity:.55;
+    border-top:2px solid; background-repeat:no-repeat;
+    background-image:linear-gradient(currentColor 0 0),linear-gradient(currentColor 0 0);
+    background-size:65% 2px,100% 2px; background-position:left bottom,left 3px;
   }
-  [data-project="contahub"]::before { left:11%; translate:0 10%; }
-  [data-project="contahub"]::after { right:12%; width:13%; translate:0 -9%; }
+  .compact .ledger { margin-bottom:43%; }
   [data-project="cateyes"] { background:#f7e9e5; --motion: sant-guard 4.6s; }
   [data-project="cateyes"] img { border-radius:50%; }
   [data-project="cateyes"]::before {
@@ -104,12 +112,17 @@
   [data-project="neurafunded"] { background:#171644; color:#49dafa; --motion: sant-sway 6s; }
   [data-project="fundedhero"] { background:#fcda69; color:#604604; --motion: sant-guard 4s; }
   [data-project="fundedhero-futures"] { background:#101010; color:#ffdb6e; --motion: sant-sway 4.8s; }
-  svg { position:absolute; width:100%; height:64%; fill:none; stroke:currentColor; stroke-width:1.6; opacity:.38; }
+  .preview > svg { position:absolute; width:100%; height:64%; fill:none; stroke:currentColor; stroke-width:1.6; opacity:.38; }
 
   @media (prefers-reduced-motion:no-preference) {
+    .visible .ledger { animation:post-entry 4s ease-in-out infinite; }
+    .visible .ledger::after { transform-origin:left; animation:write-row 4s ease-in-out infinite; }
+    .visible .credit, .visible .credit::after { animation-delay:-2s; }
+    @keyframes post-entry { 50% { transform:translateY(-10px); } }
+    @keyframes write-row { 0%,100% { scale:.45 1; opacity:.28; } 45%,75% { scale:1; opacity:.8; } }
     .visible .mark { animation:var(--motion) ease-in-out infinite; }
     .visible::before, .visible::after { animation:var(--effect, none) infinite; }
-    .visible path { stroke-dasharray:100; animation:sant-chart 6s ease-in-out infinite; }
+    .visible > svg path { stroke-dasharray:100; animation:sant-chart 6s ease-in-out infinite; }
     img { transition:transform .35s ease-out; }
     :global(.work:is(:hover,:focus-visible)) img { transform:scale(1.13); }
     @keyframes -global-sant-leap {

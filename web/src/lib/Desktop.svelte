@@ -1,7 +1,7 @@
 <script>
   import ContactEmail from '#lib/ContactEmail.svelte';
   import { onMount } from 'svelte';
-  import { FolderOpen, Layers, Terminal, UserRound, Send, X, CornerDownLeft, Clock3 } from '@lucide/svelte';
+  import { FileText, FolderOpen, Layers, Terminal, UserRound, Send, X, CornerDownLeft, Clock3 } from '@lucide/svelte';
   import Brand from './Brand.svelte';
   import ProjectLink from './ProjectLink.svelte';
   import Services from './Services.svelte';
@@ -78,6 +78,10 @@
         <span><app.icon size={26} strokeWidth={1.7} /></span>{app.name}
       </button>
     {/each}
+    <a href="https://lucas.santillan.pro/Lucas-Santillan-es.pdf" target="_blank" rel="noopener noreferrer"
+      aria-label="Ver CV de Lucas Santillan en español (PDF en otra pestaña)">
+      <span><FileText size={26} strokeWidth={1.7} /></span>Ver CV
+    </a>
   </nav>
 </section>
 
@@ -143,28 +147,33 @@
   h1 span { color:var(--color-mint); }
   .intro p { max-width:42ch; font-size:clamp(17px,1.5vw,21px); line-height:1.55; color:#e0edf6; }
   .dock { margin:auto; display:flex; justify-content:center; gap:8px; border:1px solid #ecf9ff33; padding:10px; border-radius:24px; }
-  .dock button { display:grid; justify-items:center; gap:7px; width:84px; font-size:13px; }
+  .dock > * { display:grid; justify-items:center; gap:7px; width:84px; font-size:13px; }
   .dock span { display:grid; place-items:center; width:50px; height:50px; border-radius:15px; background:#87caff; color:#092036; }
   .dock button:nth-child(2) span { background:#acb4ff; }
   .dock button:nth-child(3) span { background:#192b39; color:#85fbd9; border:1px solid #637985; }
   .dock button:nth-child(4) span { background:#ffc693; }
   .dock button:nth-child(5) span { background:var(--color-mint); }
+  .dock a span { background:#ffe191; }
   dialog { margin:auto; width:min(640px,94vw); max-height:85svh; background:var(--color-panel); color:var(--color-ink); border:1px solid #415164; border-radius:18px; }
   dialog::backdrop { background:#010814aa; backdrop-filter:blur(8px); }
   .bar { display:flex; align-items:center; justify-content:space-between; padding:6px 12px 6px 24px; background:#1a2a3b; position:sticky; top:0; z-index:1; font-weight:600; }
   @media(max-width:680px) {
     .intro { padding-block:144px 56px; gap:20px; }
     h1 { font-size:clamp(32px,10.1vw,60px); }
-    .dock { width:calc(100% - 24px); max-width:410px; gap:0; padding:10px 3px; }
-    .dock button { width:20%; font-size:clamp(11px,3vw,13px); }
+    .dock { width:calc(100% - 24px); max-width:480px; gap:0; padding:10px 3px; }
+    .dock > * { flex:1; width:100%; min-width:0; font-size:clamp(11px,3vw,13px); }
     .dock span { width:44px; height:44px; }
   }
+  @media(max-width:480px) {
+    .dock { display:grid; grid-template-columns:repeat(3,1fr); row-gap:16px; }
+  }
   @media(prefers-reduced-motion:no-preference) {
-    .intro > *, .dock button { animation:rise .8s cubic-bezier(.17,.78,.28,1) backwards; }
+    .intro > *, .dock > * { animation:rise .8s cubic-bezier(.17,.78,.28,1) backwards; }
     .intro p, .dock button:nth-child(2) { animation-delay:.12s; }
     .intro div, .dock button:nth-child(3) { animation-delay:.24s; }
     .dock button:nth-child(4) { animation-delay:.36s; }
     .dock button:nth-child(5) { animation-delay:.48s; }
+    .dock a { animation-delay:.6s; }
     h1 span { display:inline-block; animation:write .85s .2s cubic-bezier(.22,.68,.25,1) backwards; }
     @keyframes write { from { clip-path:inset(-10% 100% -15% 0); } to { clip-path:inset(-10% 0 -15% 0); } }
     .bar button { transition:rotate .25s, background-color .2s; }
@@ -172,8 +181,8 @@
     dialog[open]::backdrop { animation:dim .32s ease-out; }
     @keyframes dim { from { opacity:0; } }
     .dock span { transition:transform .35s cubic-bezier(.2,.85,.2,1.3); }
-    .dock button:is(:hover,:focus-visible) span { transform:translateY(-12px) scale(1.22); }
-    .dock button:has(+ button:hover) span, .dock button:hover + button span { transform:translateY(-5px) scale(1.08); }
+    .dock > :is(:hover,:focus-visible) span { transform:translateY(-12px) scale(1.22); }
+    .dock > :has(+ :hover) span, .dock > :hover + * span { transform:translateY(-5px) scale(1.08); }
     dialog[open] { animation:launch .42s cubic-bezier(.18,.78,.22,1); }
     @keyframes launch { from { opacity:0; transform:translateY(20vh) scale(.65); } }
     @keyframes rise { from { opacity:0; transform:translateY(40px); } }
