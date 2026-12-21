@@ -1,4 +1,5 @@
 <script>
+  import { t } from '#lib/i18n.js';
   import '@fontsource-variable/dm-sans';
   import '../app.css';
   import { onNavigate } from '$app/navigation';
@@ -19,5 +20,5 @@
   });
 </script>
 
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#contenido">{t('Saltar al contenido', 'Skip to content')}</a>
 {@render children()}

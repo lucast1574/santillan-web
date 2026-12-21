@@ -1,0 +1,140 @@
+{
+  "app": {
+    "summary": "We design, build and publish iPhone and Android apps. Together we decide which features belong in the first release.",
+    "question": "Can I start with just one platform?",
+    "answer": "Yes. If your staff already use Android phones, we can start there. For a public app, we recommend checking which devices customers use before choosing.",
+    "steps": [
+      [
+        "User journey",
+        "We pick one complete task, such as sending a report with a photo and location, and map out the screens it takes to finish it."
+      ],
+      [
+        "Development and testing",
+        "We connect the app to your system and test permissions, notifications and slow connections on the devices your audience uses."
+      ],
+      [
+        "Release",
+        "We prepare assets and store listings and help you through Apple and Google review."
+      ]
+    ]
+  },
+  "web": {
+    "summary": "We build customer portals and subscription platforms with accounts, permissions and dashboards for managing orders and deliveries.",
+    "question": "Can I keep my current website?",
+    "answer": "Yes. The portal can run on a subdomain alongside your public website. If customers already have accounts, we look at how to integrate them before proposing a migration.",
+    "steps": [
+      [
+        "Accounts and permissions",
+        "We define what customers can view or edit and what your team handles."
+      ],
+      [
+        "Order tracking",
+        "We organize requests, reviews and deliveries so both sides can see where each order stands."
+      ],
+      [
+        "Management dashboard",
+        "Your team can see pending orders and act on them from a browser."
+      ]
+    ]
+  },
+  "operaciones": {
+    "summary": "We create dashboards for scheduling, attendance and coordination between office and field teams.",
+    "question": "What should I prepare if we use spreadsheets?",
+    "answer": "A template with sample data and an example of how it changes during the day are enough to identify the columns, checks and reports worth keeping.",
+    "steps": [
+      [
+        "Current process",
+        "We follow a real task from start to finish to find duplicate entries and missing information."
+      ],
+      [
+        "Responsibilities",
+        "We establish who enters data, who reviews changes and what each department needs to see."
+      ],
+      [
+        "Team pilot",
+        "We test the workflow with a small group before rolling it out to other shifts or locations."
+      ]
+    ]
+  },
+  "integraciones": {
+    "summary": "We connect apps, online stores and internal systems through APIs to reduce manual data entry and catch sync errors.",
+    "question": "What if a tool has no API?",
+    "answer": "We check whether it supports scheduled imports or exports. A shared file may be enough for daily updates.",
+    "steps": [
+      [
+        "Data sources",
+        "We identify which system owns each record and which fields the other application needs."
+      ],
+      [
+        "Synchronization",
+        "We choose real-time notifications or scheduled updates based on what each system supports."
+      ],
+      [
+        "Error handling",
+        "We test duplicate records, partial responses and connection failures so your team can resolve pending transfers."
+      ]
+    ]
+  },
+  "cloud": {
+    "summary": "We set up and migrate apps, databases and storage on AWS and Google Cloud, with separate test and production environments.",
+    "question": "How do you estimate monthly cloud costs?",
+    "answer": "We start with traffic, hours of use and the size of your files and databases. A usage summary with sensitive details removed helps us compare providers.",
+    "steps": [
+      [
+        "Inventory",
+        "We review usage, databases, files and dependencies to decide what to move and what can stay."
+      ],
+      [
+        "Test environment",
+        "We configure services and use a test copy to check that the app connects, saves data and retrieves it."
+      ],
+      [
+        "Production migration",
+        "We agree on a migration window and a rollback plan in case any checks fail."
+      ]
+    ]
+  },
+  "servidores": {
+    "summary": "We set up and manage Linux servers for web applications, including SSH access, domains, HTTPS certificates and storage.",
+    "question": "Do you need my credentials to prepare a quote?",
+    "answer": "No. Tell us the Linux distribution, the application you host and what happens when something goes wrong. Leave out passwords, private keys and customer data.",
+    "steps": [
+      [
+        "Server review",
+        "We identify running services and check memory, disk space and relevant logs."
+      ],
+      [
+        "Configuration",
+        "We organize team access and configure domains, certificates and routing for each app."
+      ],
+      [
+        "Verification",
+        "We check that services start, respond over HTTPS and can access the files they need."
+      ]
+    ]
+  },
+  "despliegues": {
+    "summary": "We automate deployments from your repository with Docker and Dokploy, keeping builds, testing and production releases separate.",
+    "question": "Does every change have to go live?",
+    "answer": "No. We can deploy to a test environment first and reserve production releases for changes approved by your team.",
+    "steps": [
+      [
+        "Building the image",
+        "We identify dependencies and create a Docker image to run the app on your server."
+      ],
+      [
+        "Deploying from Git",
+        "We map branches to environments and configure runtime variables outside the repository."
+      ],
+      [
+        "Verification and rollback",
+        "We check service health after release and document how to restore the previous version."
+      ]
+    ]
+  },
+  "pc": {
+    "summary": "We configure office PCs and laptops, troubleshoot problems and plan maintenance and upgrades by department.",
+    "question": "How can we schedule maintenance without disrupting the office?",
+    "answer": "We group computers by site, schedule and role. We identify critical workstations first and agree with each team on when their machines can be taken offline. For a quote, share the number of devices and operating systems."
+  }
+}

@@ -1,3 +1,6 @@
+import { t } from './i18n.js';
+import messages from './en/errors.json';
+
 export class ApiError extends Error {
   constructor(status, message) {
     super(message);
@@ -16,12 +19,14 @@ export async function api(path, options = {}) {
       })
     });
   } catch {
-    throw new ApiError(0, 'Revisa tu conexión e inténtalo de nuevo');
+    throw new ApiError(0, t('Revisa tu conexión e inténtalo de nuevo', 'Check your connection and try again.'));
   }
   if (response.status === 204) return null;
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new ApiError(response.status, payload?.error ?? 'No pudimos completar la acción. Intenta de nuevo');
+    const fallback = 'No pudimos completar la acción. Intenta de nuevo';
+    const message = payload?.error ?? fallback;
+    throw new ApiError(response.status, t(message, messages[message] ?? messages[fallback]));
   }
   return payload;
 }

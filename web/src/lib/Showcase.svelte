@@ -1,17 +1,20 @@
 <script>
+  import { t, link, english } from '#lib/i18n.js';
   import EmblaCarousel from 'embla-carousel';
   import AutoScroll from 'embla-carousel-auto-scroll';
   import { ChevronLeft, ChevronRight } from '@lucide/svelte';
   import { flip } from 'svelte/animate';
   import { prefersReducedMotion } from 'svelte/motion';
   import ProjectArt from './ProjectArt.svelte';
-  import projects from './work.json';
+  import { projectsFor } from './projects.js';
   import Arrow from './Arrow.svelte';
 
-  const categories = ['Todos', ...new Set(projects.map(item => item.kind))];
-  let category = $state('Todos');
+  const projects = projectsFor(english());
+  const all = t('Todos', 'All');
+  const categories = [all, ...new Set(projects.map(item => item.kind))];
+  let category = $state(all);
   let expanded = $state(false);
-  let visible = $derived(projects.filter(item => category === 'Todos' || item.kind === category));
+  let visible = $derived(projects.filter(item => category === all || item.kind === category));
   let viewport = $state();
   let advance;
 
@@ -75,20 +78,20 @@
 
   function toggleGallery() {
     expanded = !expanded;
-    category = 'Todos';
+    category = all;
   }
 </script>
 
 <section id="proyectos" class="shell pb-16 text-ink" aria-labelledby="projects-heading">
   <div class="mb-6 flex flex-wrap items-center justify-between gap-4 max-[380px]:flex-col max-[380px]:items-start">
-    <h2 id="projects-heading" class="display text-3xl sm:text-4xl md:text-5xl">Proyectos</h2>
+    <h2 id="projects-heading" class="display text-3xl sm:text-4xl md:text-5xl">{t('Proyectos', 'Projects')}</h2>
     <div class="flex items-center gap-2 max-[380px]:w-full">
       <button class="mr-auto min-h-11 rounded-md px-2 text-sm hover:underline" onclick={toggleGallery} aria-expanded={expanded}>
-        {expanded ? 'Ver carrusel' : 'Ver los ' + projects.length}
+        {expanded ? t('Ver carrusel', 'Show carousel') : t('Ver los ', 'View all ') + projects.length}
       </button>
       {#if !expanded}
-        <button class="direction" aria-label="Proyectos anteriores" onclick={() => advance(-1)}><ChevronLeft size={21} /></button>
-        <button class="direction" aria-label="Proyectos siguientes" onclick={() => advance(1)}><ChevronRight size={21} /></button>
+        <button class="direction" aria-label={t('Proyectos anteriores', 'Previous projects')} onclick={() => advance(-1)}><ChevronLeft size={21} /></button>
+        <button class="direction" aria-label={t('Proyectos siguientes', 'Next projects')} onclick={() => advance(1)}><ChevronRight size={21} /></button>
       {/if}
     </div>
   </div>
@@ -106,7 +109,7 @@
       {/each}
     </div>
   {:else}
-    <div bind:this={viewport} class="viewport overflow-hidden" role="group" aria-roledescription="carrusel" aria-label="Proyectos">
+    <div bind:this={viewport} class="viewport overflow-hidden" role="group" aria-roledescription={t('carrusel', 'carousel')} aria-label={t('Proyectos', 'Projects')}>
       <div class="track">
         {#each projects as item, i (item.slug)}
           {@render card(item, i)}
@@ -117,7 +120,7 @@
 </section>
 
 {#snippet card(item, i)}
-  <a class="work" href={'/proyectos/' + item.slug + '/'}>
+  <a class="work" href={link('/proyectos/' + item.slug + '/')}>
     <div class="art"><ProjectArt slug={item.slug} eager={i < 4} /></div>
     <h3 class="mt-4 flex items-center gap-2 text-xl font-medium">{item.name} <Arrow /></h3>
     <p class="mt-1 text-sm leading-relaxed text-[#b7cadc]">{item.description}</p>

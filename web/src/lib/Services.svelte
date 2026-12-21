@@ -1,12 +1,16 @@
 <script>
+  import { t, link, english } from '#lib/i18n.js';
   import ContactEmail from '#lib/ContactEmail.svelte';
   import { tick } from 'svelte';
   import { prefersReducedMotion } from 'svelte/motion';
   import { Check } from '@lucide/svelte';
   import Arrow from './Arrow.svelte';
   import ServiceScene from './ServiceScene.svelte';
-  import projects from './work.json';
-  import { services } from './services.js';
+  import { projectsFor } from './projects.js';
+  import { servicesFor } from './services.js';
+
+  const projects = projectsFor(english());
+  const services = servicesFor(english());
 
   let { compact = false } = $props();
   const groups = Object.entries(Object.groupBy(services, service => service.area));
@@ -26,7 +30,7 @@
 
 <div class={['grid items-start gap-6', !compact && 'lg:grid-cols-[.9fr_1.1fr] lg:gap-16']}>
   <div class="grid gap-6">
-    <h2 class={['display text-3xl', !compact && 'lg:text-5xl']}>¿Qué necesitas?</h2>
+    <h2 class={['display text-3xl', !compact && 'lg:text-5xl']}>{t('¿Qué necesitas?', 'What do you need?')}</h2>
     {#each groups as [area, items]}
       <fieldset class="min-w-0">
         <legend class="mb-3 font-medium text-copy">{area}</legend>
@@ -64,8 +68,8 @@
       {/key}
     </div>
     <div class="flex flex-wrap items-center gap-5">
-      <a class="button" href={'/cotizar/?servicio=' + selected.id}>Pedir cotización <Arrow /></a>
-      <a class="text-link" href={'/servicios/' + selected.slug + '/'}>Ver qué incluye <Arrow /></a>
+      <a class="button" href={link('/cotizar/?servicio=' + selected.id)}>{t('Pedir cotización', 'Request a quote')} <Arrow /></a>
+      <a class="text-link" href={link('/servicios/' + selected.slug + '/')}>{t('Ver qué incluye', 'See what’s included')} <Arrow /></a>
       <ContactEmail subject={selected.title} />
     </div>
   </div>

@@ -1,0 +1,185 @@
+{
+  "nexode": {
+    "title": "AI-assisted cloud deployments",
+    "what": "We connected source repositories to cloud services so teams can follow each deployment on the web or in Orbit Mobile.",
+    "how": "The Next.js console uses a NestJS GraphQL API. Each application groups its dependencies. An MCP connector lets agents work on projects the user authorizes.",
+    "features": [
+      "Deploy an application from its repository.",
+      "Attach databases and storage.",
+      "Monitor deployments on iOS and Android."
+    ]
+  },
+  "harkai": {
+    "title": "Neighborhood alerts in Peru",
+    "what": "We built an app that lets residents report incidents on a map and see what is happening nearby. Each report records when and where it happened.",
+    "how": "The Flutter app and Next.js dashboard share a Go API. MongoDB stores reports and MinIO stores attachments. Location determines which alerts reach each neighborhood.",
+    "features": [
+      "Report an incident on the map.",
+      "Get alerts for a selected area.",
+      "Confirm reports from neighbors."
+    ]
+  },
+  "save-the-date": {
+    "title": "Wedding invitations online",
+    "what": "We brought the invitation, ceremony and reception details together on one page that couples can share with guests.",
+    "how": "Next.js displays the invitation. A Go API and MongoDB keep the guest list and responses in sync for the couple and their wedding planner.",
+    "features": [
+      "Customize the design and photo gallery.",
+      "Find times and venues for each part of the wedding.",
+      "RSVP and review guest responses."
+    ]
+  },
+  "mapora": {
+    "title": "Address and mapping API",
+    "what": "We built an API that translates addresses, coordinates and map links into locations other applications can use.",
+    "how": "The Go API combines Photon search with OpenStreetMap data. A Leaflet viewer lets the team check a result before sharing it or embedding it on a website.",
+    "features": [
+      "Convert addresses to coordinates and back.",
+      "Resolve Google Maps links.",
+      "Manage API keys and monitor usage."
+    ]
+  },
+  "leasy-ops": {
+    "title": "Field visit management app",
+    "what": "We connected the app field staff use during visits to the dashboard where operations teams monitor requests.",
+    "how": "The Flutter app helps staff find assignments and record progress from their phones. Supervisors review multiple requests in Svelte. Django keeps both views in sync.",
+    "features": [
+      "Sign in with an authorized company account.",
+      "Find a visit and record progress.",
+      "Monitor requests on the web."
+    ],
+    "linkLabel": "View sign-in page",
+    "alt": "A car on the road on the Leasy Ops sign-in page"
+  },
+  "bespire": {
+    "title": "A workspace for creative teams",
+    "what": "We built a workspace where brands share references, request creative work and review deliverables with their team.",
+    "how": "The Next.js site uses a GraphQL API built with NestJS. Linking requests to a credit plan helps brands plan work around their remaining balance.",
+    "features": [
+      "Check available credits.",
+      "Send a brief with references and delivery details.",
+      "Track each creative project."
+    ]
+  },
+  "sheeplink": {
+    "title": "Volunteer scheduling and attendance",
+    "what": "We built an app for community groups and churches to organize activities, schedule volunteers and record attendance.",
+    "how": "A shared Express API and MongoDB database serve the React dashboard and Flutter app. Permissions separate attendance tracking, team coordination and administration.",
+    "features": [
+      "Organize teams and assign shifts.",
+      "Record attendance at events.",
+      "Manage registration for courses and activities."
+    ]
+  },
+  "the-date": {
+    "title": "Event invitations and guest lists",
+    "what": "We built an invitation editor that updates the organizer’s headcount whenever a guest responds.",
+    "how": "The Next.js page connects to a Go API and MongoDB. Organizers share invitations through WhatsApp and each response updates the event guest list.",
+    "features": [
+      "Edit event details and photos.",
+      "Share the invitation page.",
+      "Review RSVPs and remaining capacity."
+    ]
+  },
+  "vidrios-veca": {
+    "title": "Glass installation portfolio",
+    "what": "We designed a catalog so customers in Lima can see completed glass installations before contacting VECA.",
+    "how": "The Next.js website and React editor share a NestJS API and MongoDB. Permissions control who can publish changes. The site runs on Nexode with Docker and Cloudflare.",
+    "features": [
+      "Browse installation services.",
+      "Explore photos of completed projects.",
+      "Update projects and manage users from the dashboard."
+    ]
+  },
+  "vitruko": {
+    "title": "Product data API",
+    "what": "We built an API that turns public store links into product records and shows which details each site provides.",
+    "how": "A Go service combines Open Graph and JSON-LD data into a common JSON response. When available, Shopify or VTEX supplies product variants. A React inspector displays the results.",
+    "features": [
+      "Test a URL in the inspector.",
+      "Check available names, images, pricing and stock.",
+      "Manage keys and review lookup history."
+    ]
+  },
+  "api-sunat": {
+    "title": "Electronic invoicing in Peru",
+    "what": "We built an integration that lets an ERP or online store issue tax documents from a sale it has just recorded.",
+    "how": "The REST API receives transaction data and returns the resulting documents. Webhooks report status changes to the original system. A web interface and MCP connector are also available.",
+    "features": [
+      "Issue invoices, receipts, credit notes and debit notes.",
+      "Generate shipping documents.",
+      "Download the PDF, XML and receipt confirmation."
+    ]
+  },
+  "umbral": {
+    "title": "Seasonal loan repayment schedules",
+    "what": "We developed an API that helps credit officers in Peru compare fixed installments with payments adjusted to seasonal sales.",
+    "how": "Go services combine public economic data by industry and region. Officers compare this information with customer interviews and review both options together.",
+    "features": [
+      "Identify busy and quiet months.",
+      "Compare two repayment schedules for one business.",
+      "Review the schedule with the client and credit committee."
+    ]
+  },
+  "neurafunded": {
+    "title": "Simulated futures trading dashboard",
+    "what": "We connected evaluation selection and checkout to the trader portal and support dashboard.",
+    "how": "The Go backend applies the targets and limits for each account phase. Next.js powers the website and PostgreSQL stores transactions. We tested payments in the NMI sandbox.",
+    "features": [
+      "Choose an evaluation and review the order.",
+      "Check the rules for the current phase.",
+      "Review evaluations and handle support requests."
+    ]
+  },
+  "contahub": {
+    "title": "Software for accounting firms",
+    "what": "We are building a platform that helps Peruvian accounting firms manage client companies and distinguish each company’s tax obligations by its RUC number.",
+    "how": "The Svelte dashboard uses a Go API and PostgreSQL. Records are organized by firm and company. SUNAT automation, payroll and professional service receipts are on the roadmap.",
+    "features": [
+      "Organize client companies by firm.",
+      "Check the active company’s tax ID.",
+      "Explore plans on the public website."
+    ]
+  },
+  "fundedhero": {
+    "title": "Comparing simulated CFD accounts",
+    "what": "We designed a comparison tool that lets mobile users review the targets for each evaluation phase.",
+    "how": "We implemented the selector in WordPress with JavaScript and CSS. Keeping targets in one row and separating daily and overall loss limits makes changes easy to compare.",
+    "features": [
+      "Narrow down options with a questionnaire.",
+      "Compare the targets for both phases.",
+      "Review price, discount and quantity before checkout."
+    ]
+  },
+  "fundedhero-futures": {
+    "title": "Futures account rules by phase",
+    "what": "We built a selector that shows traders what changes after they pass a futures evaluation.",
+    "how": "The selector keeps the plan and account size fixed while switching the rules on screen. Traders can compare a single condition without finding their account in another table.",
+    "features": [
+      "Choose a plan and account size.",
+      "Switch between evaluation and funded account rules.",
+      "Check limits for mini and micro contracts."
+    ]
+  },
+  "cateyes": {
+    "title": "Colored contact lenses in Peru",
+    "what": "The store lets shoppers compare shades on dark eyes and choose prescription or nonprescription lenses.",
+    "how": "The Next.js catalog groups lenses by color and effect. Each product page shows real photos and lets customers choose their prescription before adding lenses to the bag.",
+    "features": [
+      "Filter by shade and effect.",
+      "Select a prescription for nearsightedness.",
+      "Combine two pairs in the duo builder."
+    ]
+  },
+  "alternative": {
+    "title": "A marketplace for used computer hardware",
+    "what": "Sellers can ask the store for an offer or set their own price and publish a listing. Buyers find PCs and parts in one catalog.",
+    "how": "The store and API use Next.js and share the same sales rules. PostgreSQL stores listings and orders. The seller dashboard shows commissions and pending payouts after delivery confirmation.",
+    "features": [
+      "Search by product or brand and check availability.",
+      "Send photos and describe a component to request an offer.",
+      "Publish listings and review earnings.",
+      "Request a custom PC build within a budget in soles."
+    ]
+  }
+}

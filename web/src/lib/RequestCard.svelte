@@ -1,4 +1,5 @@
 <script>
+  import { t, link } from '#lib/i18n.js';
   import { api } from '#lib/api';
 
   let { project, admin, onSaved } = $props();
@@ -8,9 +9,10 @@
   let busy = $state(false);
   let error = $state('');
 
-  import { stages as labels, milestones } from './stages.js';
-  const quoteLabels = { new: 'Recibida', contacted: 'En conversación', quoted: 'Cotizada', won: 'Aceptada', lost: 'Cerrada' };
-  const dateFormat = new Intl.DateTimeFormat('es', { dateStyle: 'medium' });
+  import { stages, englishStages, milestones } from './stages.js';
+  const labels = t(stages, englishStages);
+  const quoteLabels = { new: t('Recibida', 'Received'), contacted: t('En conversación', 'In discussion'), quoted: t('Cotizada', 'Quoted'), won: t('Aceptada', 'Accepted'), lost: t('Cerrada', 'Closed') };
+  const dateFormat = new Intl.DateTimeFormat(t('es-PE', 'en-US'), { dateStyle: 'medium' });
 
   function edit() {
     status = project.status;
@@ -45,9 +47,9 @@
     </div>
     <span class="w-fit rounded-md bg-tint px-2.5 py-1.5 text-sm font-semibold text-mint">{labels[project.status]}</span>
   </header>
-  <p class="text-sm text-muted">Actualizada el <time datetime={project.updatedAt}>{dateFormat.format(new Date(project.updatedAt))}</time></p>
+  <p class="text-sm text-muted">{t('Actualizada el', 'Updated on')} <time datetime={project.updatedAt}>{dateFormat.format(new Date(project.updatedAt))}</time></p>
   {#if project.status !== 'closed'}
-    <ol class="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Avance del proyecto">
+    <ol class="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label={t('Avance del proyecto', 'Project progress')}>
       {#each milestones as key, i}
         <li class={["step", { reached: i <= milestones.indexOf(project.status) }]} aria-current={key === project.status ? 'step' : undefined}>
           {labels[key]}
@@ -57,31 +59,31 @@
   {/if}
   {#if project.quoteStage}
     <section class="grid gap-3 rounded-xl bg-paper p-4">
-      <h3 class="font-semibold text-mint">Cotización · {quoteLabels[project.quoteStage]}</h3>
-      <p class="whitespace-pre-wrap text-copy wrap-anywhere">{project.proposal || (project.quoteStage === 'lost' ? 'Consulta cerrada.' : 'Recibimos tu consulta. Aquí podrás ver la propuesta cuando esté disponible.')}</p>
-      {#if admin}<a class="text-link w-fit" href="/admin/leads/">Gestionar en Leads</a>{/if}
+      <h3 class="font-semibold text-mint">{t('Cotización ·', 'Quote ·')} {quoteLabels[project.quoteStage]}</h3>
+      <p class="whitespace-pre-wrap text-copy wrap-anywhere">{project.proposal || (project.quoteStage === 'lost' ? t('Consulta cerrada.', 'Inquiry closed.') : t('Recibimos tu consulta. Aquí podrás ver la propuesta cuando esté disponible.', 'We received your inquiry. Your proposal will appear here when it is ready.'))}</p>
+      {#if admin}<a class="text-link w-fit" href={link('/admin/leads/')}>{t('Gestionar en Leads', 'Manage in Leads')}</a>{/if}
     </section>
   {/if}
   {#if project.note}
     <div class="grid gap-1.5 border-l-2 border-mint bg-paper px-4 py-3">
-      <p class="text-sm font-semibold">Última actualización</p>
+      <p class="text-sm font-semibold">{t('Última actualización', 'Latest update')}</p>
       <p class="wrap-anywhere whitespace-pre-wrap text-copy">{project.note}</p>
     </div>
   {/if}
   <details class="group" open={admin || !project.note}>
     <summary class="flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm py-2.5 pr-2 text-sm font-semibold text-mint hover:underline focus-visible:bg-tint">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="group-open:rotate-90" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
-      Solicitud original
+      {t('Solicitud original', 'Original request')}
     </summary>
     <p class="mt-1 wrap-anywhere whitespace-pre-wrap text-copy">{project.description}</p>
   </details>
   {#if admin && !editing}
-    <button type="button" class="button secondary" onclick={edit}>Actualizar solicitud</button>
+    <button type="button" class="button secondary" onclick={edit}>{t('Actualizar solicitud', 'Update request')}</button>
   {/if}
   {#if admin && editing}
     <form method="post" class="grid gap-4 border-t border-line pt-5" onsubmit={save}>
       <fieldset class="grid gap-3">
-        <legend class="mb-2 text-sm font-semibold">Estado</legend>
+        <legend class="mb-2 text-sm font-semibold">{t('Estado', 'Status')}</legend>
         <div class="flex flex-wrap gap-2">
           {#each Object.entries(labels) as [key, label] (key)}
             <label class="cursor-pointer">
@@ -91,13 +93,13 @@
           {/each}
         </div>
       </fieldset>
-      <label class="field">Actualización para el cliente
+      <label class="field">{t('Actualización para el cliente', 'Update for the client')}
         <textarea name="note" rows="3" maxlength="1500" bind:value={note}></textarea>
       </label>
       {#if error}<p class="error" role="alert">{error}</p>{/if}
       <div class="flex flex-wrap gap-3">
-        <button class="button" disabled={busy}>{busy ? 'Guardando…' : 'Guardar cambios'}</button>
-        <button class="button secondary" type="button" disabled={busy} onclick={() => (editing = false)}>Cancelar</button>
+        <button class="button" disabled={busy}>{busy ? t('Guardando…', 'Saving…') : t('Guardar cambios', 'Save changes')}</button>
+        <button class="button secondary" type="button" disabled={busy} onclick={() => (editing = false)}>{t('Cancelar', 'Cancel')}</button>
       </div>
     </form>
   {/if}

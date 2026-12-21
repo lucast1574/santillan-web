@@ -1,12 +1,13 @@
 <script>
+  import { t, link } from '#lib/i18n.js';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { Mail, Phone, RefreshCw, X } from '@lucide/svelte';
   import { api } from '#lib/api';
   import PortalHeader from '#lib/PortalHeader.svelte';
 
-  const stages = { new: 'Nuevo', contacted: 'Contactado', quoted: 'Cotizado', won: 'Ganado', lost: 'Perdido' };
-  const date = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'short', year: 'numeric' });
+  const stages = { new: t('Nuevo', 'New'), contacted: t('Contactado', 'Contacted'), quoted: t('Cotizado', 'Quoted'), won: t('Ganado', 'Won'), lost: t('Perdido', 'Lost') };
+  const date = new Intl.DateTimeFormat(t('es-PE', 'en-US'), { day: 'numeric', month: 'short', year: 'numeric' });
   let account = $state(null);
   let leads = $state([]);
   let loading = $state(true);
@@ -28,7 +29,7 @@
     error = '';
     try {
       account = await api('session');
-      if (!account.admin) return goto('/panel/', { replaceState: true });
+      if (!account.admin) return goto(link('/panel/'), { replaceState: true });
       const cursor = append ? '?before=' + leads.at(-1).id : '';
       const result = await api('leads' + cursor);
       leads = append ? [...leads, ...result.leads] : result.leads;
@@ -43,7 +44,7 @@
   function handleError(failure) {
     if (failure.status === 401 || failure.status === 403) {
       leads = [];
-      goto('/acceso/', { replaceState: true });
+      goto(link('/acceso/'), { replaceState: true });
     } else {
       error = failure.message;
     }
@@ -76,12 +77,12 @@
   <header class="flex flex-wrap items-center justify-between gap-4">
     <div class="grid gap-3">
       <h1 class="display text-5xl">Leads</h1>
-      <p class="text-copy">Abre una consulta para publicar una propuesta o cambiar su etapa.</p>
+      <p class="text-copy">{t('Abre una consulta para publicar una propuesta o cambiar su etapa.', 'Open an inquiry to publish a proposal or change its stage.')}</p>
     </div>
-    <button class="button secondary" disabled={loading || saving} onclick={() => load()}><RefreshCw size={17} /> Actualizar</button>
+    <button class="button secondary" disabled={loading || saving} onclick={() => load()}><RefreshCw size={17} /> {t('Actualizar', 'Refresh')}</button>
   </header>
   {#if error}<p class="error" role="alert">{error}</p>{/if}
-  {#if loading}<p role="status">Cargando consultas…</p>{/if}
+  {#if loading}<p role="status">{t('Cargando consultas…', 'Loading inquiries…')}</p>{/if}
   {#if account?.admin}
     <div class="board">
       {#each columns as { key, label, items } (key)}
@@ -103,13 +104,13 @@
                 <time class="text-xs text-muted" datetime={lead.createdAt}>{date.format(new Date(lead.createdAt))}</time>
               </button>
             {:else}
-              <p class="py-4 text-sm text-muted">Sin consultas</p>
+              <p class="py-4 text-sm text-muted">{t('Sin consultas', 'No inquiries')}</p>
             {/each}
           </div>
         </section>
       {/each}
     </div>
-    {#if more}<button class="button secondary" disabled={saving || loading} onclick={() => load(true)}>Cargar consultas anteriores</button>{/if}
+    {#if more}<button class="button secondary" disabled={saving || loading} onclick={() => load(true)}>{t('Cargar consultas anteriores', 'Load older inquiries')}</button>{/if}
   {/if}
 </main>
 
@@ -119,7 +120,7 @@
     <div class="reveal grid min-w-0 gap-6 p-5 wrap-anywhere sm:p-8">
       <header class="flex items-center justify-between gap-4">
         <h2 class="text-2xl font-semibold" id="lead-name">{selected.name}</h2>
-        <button class="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-tint focus-visible:bg-tint" aria-label="Cerrar" onclick={() => dialog.close()}><X /></button>
+        <button class="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-tint focus-visible:bg-tint" aria-label={t('Cerrar', 'Close')} onclick={() => dialog.close()}><X /></button>
       </header>
       <div class="grid justify-items-start">
         <a class="text-link" href={'mailto:' + encodeURIComponent(selected.email).replace('%40','@')}><Mail class="shrink-0" size={18} />{selected.email}</a>
@@ -130,15 +131,15 @@
         event.preventDefault();
         move(selected, ['new', 'contacted'].includes(selected.stage) ? 'quoted' : selected.stage, proposal);
       }}>
-        <label class="field">Propuesta para el cliente
-          <textarea rows="4" bind:value={proposal} maxlength="3000" required placeholder="Alcance, precio, moneda y plazo estimado"></textarea>
-          <small>Se mostrará en el panel cuando el cliente vincule su cuenta. No se envía por correo.</small>
+        <label class="field">{t('Propuesta para el cliente', 'Client proposal')}
+          <textarea rows="4" bind:value={proposal} maxlength="3000" required placeholder={t('Alcance, precio, moneda y plazo estimado', 'Scope, price, currency and estimated timeline')}></textarea>
+          <small>{t('Se mostrará en el panel cuando el cliente vincule su cuenta. No se envía por correo.', 'The proposal will appear in the dashboard when the client links their account. It will not be emailed.')}</small>
         </label>
         {#if error}<p class="error" role="alert">{error}</p>{/if}
-        <button class="button" disabled={saving || !proposal.trim() || proposal.trim() === selected.proposal}>Publicar propuesta</button>
+        <button class="button" disabled={saving || !proposal.trim() || proposal.trim() === selected.proposal}>{t('Publicar propuesta', 'Publish proposal')}</button>
       </form>
       <fieldset disabled={saving || proposal.trim() !== selected.proposal}>
-        <legend class="mb-3 font-semibold">Mover a otra etapa</legend>
+        <legend class="mb-3 font-semibold">{t('Mover a otra etapa', 'Move to another stage')}</legend>
         <div class="flex flex-wrap gap-2">
           {#each Object.entries(stages) as [stage, label]}
             <button class={['button px-3 text-sm', selected.stage !== stage && 'secondary']} aria-pressed={selected.stage === stage} onclick={() => move(selected, stage)}>{label}</button>

@@ -1,4 +1,5 @@
 <script>
+  import { t, link } from '#lib/i18n.js';
   import ProjectArt from './ProjectArt.svelte';
   import Owl from './Owl.svelte';
   let { project } = $props();
@@ -6,7 +7,7 @@
 
 <div class="scene">
   {#if project}
-    <a class="case" href={'/proyectos/' + project.slug + '/'} aria-label={'Ver el caso de ' + project.name}>
+    <a class="case" href={link('/proyectos/' + project.slug + '/')} aria-label={t('Ver el caso de ', 'View the case study for ') + project.name}>
       <div class="overflow-hidden">
         <img src={project.image} alt="" loading="lazy" class="size-full object-cover" />
       </div>

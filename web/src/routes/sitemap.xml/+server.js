@@ -1,5 +1,6 @@
+import { englishPath } from '#lib/paths.js';
 import { origin } from '#lib/seo.js';
-import { services } from '#lib/services.js';
+import { servicesFor } from '#lib/services.js';
 import projects from '#lib/work.json';
 
 export const prerender = true;
@@ -8,10 +9,10 @@ export const trailingSlash = 'never';
 export function GET() {
   const paths = [
     '/', '/cotizar/', '/privacidad/',
-    ...services.map(service => '/servicios/' + service.slug + '/'),
+    ...servicesFor(false).map(service => '/servicios/' + service.slug + '/'),
     ...projects.map(project => '/proyectos/' + project.slug + '/')
   ];
-  const urls = paths.map(path => '<url><loc>' + origin + path + '</loc></url>').join('\n');
+  const urls = paths.flatMap(path => [path, englishPath(path)]).map(path => '<url><loc>' + origin + path + '</loc></url>').join('\n');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}

@@ -1,4 +1,6 @@
 <script>
+  import Language from '#lib/Language.svelte';
+  import { t, link } from '#lib/i18n.js';
   import ContactEmail from '#lib/ContactEmail.svelte';
   import { ArrowLeft } from '@lucide/svelte';
   import Seo from '#lib/Seo.svelte';
@@ -10,12 +12,13 @@
   let { data } = $props();
 </script>
 
-<Seo title={data.title + ' en Perú | Santillan'} description={data.summary}
-  entity={{ '@type': 'Service', name: data.title, description: data.summary, provider: company, areaServed: 'Perú' }} />
+<Seo title={data.title + t(' en Perú | Santillan', ' in Peru | Santillan')} description={data.summary}
+  entity={{ '@type': 'Service', name: data.title, description: data.summary, provider: company, areaServed: 'PE' }} />
 
-<header class="shell flex items-center justify-between gap-4 py-5">
+<header class="shell flex flex-wrap items-center justify-between gap-3 py-5">
   <Brand />
-  <a class="inline-flex min-h-11 items-center gap-2 hover:underline" href="/#servicios"><ArrowLeft size={18} /> Servicios</a>
+    <Language />
+  <a class="inline-flex min-h-11 items-center gap-2 hover:underline" href={link('/#servicios')}><ArrowLeft size={18} /> {t('Servicios', 'Services')}</a>
 </header>
 <main id="contenido" class="shell grid gap-12 pt-8 pb-16 lg:grid-cols-2 lg:gap-16 lg:pt-16">
   <div class="cascade grid content-start justify-items-start gap-6">
@@ -23,20 +26,20 @@
     <h1 class="display text-4xl sm:text-5xl lg:text-6xl">{data.title}</h1>
     <p class="copy">{data.summary}</p>
     <div class="flex flex-wrap items-center gap-5">
-      <a class="button" href={'/cotizar/?servicio=' + data.id}>Pedir cotización <Arrow /></a>
+      <a class="button" href={link('/cotizar/?servicio=' + data.id)}>{t('Pedir cotización', 'Request a quote')} <Arrow /></a>
       <ContactEmail subject={data.title} />
     </div>
     <div class="mt-4 grid w-full gap-4">
       <ServiceScene project={data.project} />
       {#if data.project}
         <p class="leading-relaxed text-copy">{data.detail}</p>
-        <a class="text-link" href={'/proyectos/' + data.project.slug + '/'}>Ver el caso de {data.project.name} <Arrow /></a>
+        <a class="text-link" href={link('/proyectos/' + data.project.slug + '/')}>{t('Ver el caso de', 'View the case study for')} {data.project.name} <Arrow /></a>
       {/if}
     </div>
   </div>
   <div class="grid content-start gap-10">
     <section class="grid gap-6">
-      <h2 class="display text-3xl">Qué incluye el servicio</h2>
+      <h2 class="display text-3xl">{t('Qué incluye el servicio', 'What’s included')}</h2>
       <ol class="cascade grid gap-6">
         {#each data.steps as [name, detail], i}
           <li class="flex items-baseline gap-5 border-t border-line pt-4">

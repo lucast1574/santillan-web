@@ -1,6 +1,7 @@
+import translations from './en/services.json';
 import { Smartphone, PanelsTopLeft, Workflow, Cable, Cloud, Server, Rocket, MonitorCog } from '@lucide/svelte';
 
-export const services = [
+const services = [
   {
     id: 'app', slug: 'apps-moviles', title: 'Desarrollo de apps para iOS y Android',
     area: 'Desarrollo', icon: Smartphone, name: 'App móvil', project: 'harkai',
@@ -51,3 +52,7 @@ export const services = [
     ]
   }
 ];
+
+const englishServices = services.map(service => ({ ...service, ...translations[service.id] }));
+
+export const servicesFor = english => english ? englishServices : services;

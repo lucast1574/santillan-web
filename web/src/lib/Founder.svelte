@@ -1,22 +1,24 @@
 <script>
+  import { t, english } from '#lib/i18n.js';
   import { MapPin } from '@lucide/svelte';
   import Arrow from './Arrow.svelte';
   import ProjectLink from './ProjectLink.svelte';
-  import projects from './work.json';
+  import { projectsFor } from './projects.js';
+  const projects = projectsFor(english());
 </script>
 
 <div class="cascade grid gap-6">
   <div class="grid items-center gap-6 sm:grid-cols-[34%_1fr]">
     <div class="portrait w-fit overflow-hidden rounded-2xl">
-      <img src="/lucas.webp" width="540" height="540" class="w-full max-sm:w-36" alt="Caricatura de Lucas Santillan" />
+      <img src="/lucas.webp" width="540" height="540" class="w-full max-sm:w-36" alt={t('Caricatura de Lucas Santillan', 'Illustration of Lucas Santillan')} />
     </div>
     <div class="grid justify-items-start gap-4">
       <div>
         <h3 class="display text-3xl">Lucas Santillan</h3>
-        <p class="mt-3 flex items-center gap-2 text-sm text-mint"><MapPin size={16} /> Lima, Perú</p>
+        <p class="mt-3 flex items-center gap-2 text-sm text-mint"><MapPin size={16} /> {t('Lima, Perú', 'Lima, Peru')}</p>
       </div>
-      <p class="leading-relaxed text-copy">Fundé Santillan para unir el desarrollo de software con el soporte técnico. Trabajo con AWS, Google Cloud y servidores Linux. También preparo y mantengo equipos para empresas.</p>
-      <a class="text-link" href="https://lucas.santillan.pro/">Ver mi trayectoria <Arrow external /></a>
+      <p class="leading-relaxed text-copy">{t('Fundé Santillan para unir el desarrollo de software con el soporte técnico. Trabajo con AWS, Google Cloud y servidores Linux. También preparo y mantengo equipos para empresas.', 'I founded Santillan to bring software development and IT support together. I work with AWS, Google Cloud and Linux servers. I also set up and maintain computers for businesses.')}</p>
+      <a class="text-link" href={t('https://lucas.santillan.pro/', 'https://lucas.santillan.pro/en')}>{t('Ver mi trayectoria', 'View my experience')} <Arrow external /></a>
     </div>
   </div>
   <div class="grid gap-3 sm:grid-cols-2">

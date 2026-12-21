@@ -17,9 +17,9 @@
 <div bind:this={frame} class={['preview', { visible, compact, 'scroll-in': !compact }]} data-project={slug} aria-hidden="true">
   {#if slug === 'contahub'}
     <div class="balance">
-      {#each [32, 53, 44, 72, 100] as height, index}
-        <span style:height={height + '%'} style:animation-delay={index * 140 + 'ms'}>
-          {#if height === 100}<DollarSign size={compact ? 15 : 19} />{/if}
+      {#each [1, 2, 3, 4, 5] as bar}
+        <span>
+          {#if bar === 5}<DollarSign size={compact ? 15 : 19} />{/if}
         </span>
       {/each}
     </div>
@@ -65,7 +65,11 @@
     position:relative; width:15%; border-radius:3px 3px 1px 1px; transform-origin:bottom;
     background:linear-gradient(#57cfb9,#1c706e);
   }
-  .balance span:last-child { background:linear-gradient(#abffe1,#37b89c); }
+  .balance span:nth-child(1) { height:32%; }
+  .balance span:nth-child(2) { height:53%; --delay:.14s; }
+  .balance span:nth-child(3) { height:44%; --delay:.28s; }
+  .balance span:nth-child(4) { height:72%; --delay:.42s; }
+  .balance span:last-child { height:100%; background:linear-gradient(#abffe1,#37b89c); }
   .balance :global(svg) { position:absolute; bottom:calc(100% + 4px); left:50%; translate:-50% 0; }
   [data-project="alternative"] {
     background:linear-gradient(130deg,#19191b 54%,#ff6527 54%);
@@ -134,7 +138,7 @@
   .preview > svg { position:absolute; width:100%; height:64%; fill:none; stroke:currentColor; stroke-width:1.6; opacity:.38; }
 
   @media (prefers-reduced-motion:no-preference) {
-    .visible .balance span:not(:last-child) { animation:balance-bars 4s ease-in-out infinite; }
+    .visible .balance span:not(:last-child) { animation:balance-bars 4s var(--delay,0s) ease-in-out infinite; }
     @keyframes balance-bars { 0%,70%,100% { transform:scaleY(1); } 35% { transform:scaleY(.52); } }
     @keyframes -global-sant-stripes { to { translate:21px 0; } }
     @keyframes -global-sant-balance-lift { 50% { translate:0 -4px; } }

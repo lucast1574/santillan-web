@@ -1,0 +1,68 @@
+{
+  "app": {
+    "area": "Development",
+    "name": "Mobile app",
+    "title": "iOS and Android app development",
+    "detail": "We take your app from the first screen to release on iOS and Android. In Harkai, neighbors report incidents on a map and receive local alerts."
+  },
+  "web": {
+    "area": "Development",
+    "name": "Web platform",
+    "title": "Custom web platforms",
+    "detail": "Give clients a place to order and track a service. In Bespire, brands organize creative requests and manage their credits."
+  },
+  "operaciones": {
+    "area": "Development",
+    "name": "Internal tools",
+    "title": "Software for internal operations",
+    "detail": "We build dashboards to coordinate daily work. SheepLink helps team leads assign shifts, organize teams and track attendance."
+  },
+  "integraciones": {
+    "area": "Development",
+    "name": "Integrations",
+    "title": "System and API integration",
+    "detail": "We connect tools you already use. With Mapora, an app can convert a street address or a Google Maps link into coordinates."
+  },
+  "cloud": {
+    "area": "Infrastructure",
+    "name": "Cloud",
+    "title": "AWS and Google Cloud infrastructure",
+    "detail": "We configure apps, databases and storage on AWS and Google Cloud. Leasy Ops uses ECS Fargate containers and PostgreSQL on RDS, with separate test and production environments.",
+    "prompt": "Which application do you want to host or migrate? Tell us where it runs today and what needs to improve."
+  },
+  "servidores": {
+    "area": "Infrastructure",
+    "name": "Linux servers",
+    "title": "Linux server administration",
+    "detail": "We configure SSH access, domains, HTTPS, networking and storage. For Nexode we integrated Traefik for routing and MinIO for file storage.",
+    "prompt": "Tell us what runs on the server and what you need to set up or fix. Leave out passwords and keys."
+  },
+  "despliegues": {
+    "area": "Infrastructure",
+    "name": "Deployments",
+    "title": "Automated Docker deployments",
+    "detail": "We connect repositories to servers and automate releases with Docker, Dokploy and Docker Swarm. We deployed Vidrios VECA with Docker and Cloudflare.",
+    "prompt": "What do you want to deploy? Tell us which technologies you use and how you release changes today."
+  },
+  "pc": {
+    "area": "IT support",
+    "name": "Business PCs",
+    "title": "Business PC support",
+    "detail": "We set up workstations for each role and maintain the equipment your company already uses.",
+    "prompt": "How many desktops or laptops does your company have? Tell us which systems they run and what needs setup, maintenance or replacement.",
+    "tasks": [
+      [
+        "New workstations",
+        "We install Windows or Linux, drivers and the applications each team needs."
+      ],
+      [
+        "Maintenance",
+        "We diagnose faults and schedule inspections in batches."
+      ],
+      [
+        "Upgrades",
+        "We identify which computers would benefit from more RAM or an SSD and which need replacing."
+      ]
+    ]
+  }
+}
