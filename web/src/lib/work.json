@@ -46,7 +46,9 @@
     "name": "Leasy Ops",
     "kind": "Aplicaciones",
     "description": "Visitas de campo y supervisión de operaciones",
-    "image": "/proyectos/leasy-ops.webp"
+    "image": "/proyectos/leasy-ops-login.webp",
+    "mobileImage": "/proyectos/leasy-ops-login-mobile.webp",
+    "thumbnail": "/proyectos/leasy-ops.webp"
   },
   {
     "slug": "bespire",

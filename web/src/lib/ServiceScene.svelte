@@ -9,7 +9,7 @@
   {#if project}
     <a class="case" href={link('/proyectos/' + project.slug + '/')} aria-label={t('Ver el caso de ', 'View the case study for ') + project.name}>
       <div class="overflow-hidden">
-        <img src={project.image} alt="" loading="lazy" class="size-full object-cover" />
+        <img src={project.thumbnail ?? project.image} alt="" loading="lazy" class="size-full object-cover" />
       </div>
       <ProjectArt slug={project.slug} compact />
     </a>

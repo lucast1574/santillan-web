@@ -37,7 +37,13 @@
           {detail.linkLabel ?? t('Visitar sitio', 'Visit website')} <Arrow external />
         </a>
       </div>
-      <img fetchpriority="high" class="cover max-h-[460px] w-auto max-w-full justify-self-center rounded-xl" src={project.image} alt={detail.alt ?? t('Vista de ', 'Preview of ') + project.name} />
+      <picture class="grid min-w-0 place-items-center">
+        {#if project.mobileImage}
+          <source media="(width < 48rem)" srcset={project.mobileImage} />
+        {/if}
+        <img fetchpriority="high" class="cover max-h-[460px] w-auto max-w-full rounded-xl"
+          src={project.image} alt={detail.alt ?? t('Vista de ', 'Preview of ') + project.name} />
+      </picture>
     </div>
   </div>
   <div class="shell grid gap-10 py-10 md:grid-cols-[1.2fr_1fr] md:gap-20 md:py-16">
