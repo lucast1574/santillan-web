@@ -21,6 +21,13 @@
     "image": "/proyectos/contahub.webp"
   },
   {
+    "slug": "pearpetuals",
+    "name": "Pearpetuals",
+    "kind": "Plataformas",
+    "description": "Demo de trading de perpetuos para traders y administradores",
+    "image": "/proyectos/pearpetuals.webp"
+  },
+  {
     "slug": "alternative",
     "name": "Alternative",
     "kind": "Plataformas",

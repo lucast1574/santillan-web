@@ -331,5 +331,23 @@
       "PostgreSQL"
     ],
     "url": "https://alternative.lat/"
+  },
+  "pearpetuals": {
+    "title": "Un desafío de trading visto desde dos paneles",
+    "what": "El trader elige un desafío y sigue su saldo frente al límite de pérdida. Desde el otro panel, el equipo configura las reglas y atiende consultas. Todas las operaciones son simuladas.",
+    "how": "Los dos paneles en Svelte y TypeScript comparten una API en Go. PostgreSQL guarda los cambios por navegador para que cada visitante pueda probar ambos roles sin alterar la demo de los demás.",
+    "features": [
+      "Comparar las reglas de cada fase del desafío.",
+      "Consultar la curva de saldo y los resultados diarios.",
+      "Abrir un ticket como trader y responder desde administración."
+    ],
+    "tech": [
+      "Svelte",
+      "TypeScript",
+      "Go",
+      "PostgreSQL"
+    ],
+    "url": "https://pearpetuals.com/",
+    "alt": "Panel de trader de Pearpetuals con saldo simulado y objetivos del desafío"
   }
 }

@@ -181,5 +181,16 @@
       "Publish listings and review earnings.",
       "Request a custom PC build within a budget in soles."
     ]
+  },
+  "pearpetuals": {
+    "title": "One trading challenge, two dashboards",
+    "what": "Traders pick a challenge and track their balance against the loss limit. Admins set the rules and respond to support requests. All trading activity is simulated.",
+    "how": "Both Svelte and TypeScript dashboards share a Go API. PostgreSQL stores changes separately for each browser so visitors can try both roles without affecting anyone else’s demo.",
+    "features": [
+      "Compare rules across challenge phases.",
+      "Review the balance curve and daily results.",
+      "Open a ticket as a trader and reply as an admin."
+    ],
+    "alt": "Pearpetuals trader dashboard showing a simulated balance and challenge targets"
   }
 }

@@ -71,6 +71,15 @@
   .balance span:nth-child(4) { height:72%; --delay:.42s; }
   .balance span:last-child { height:100%; background:linear-gradient(#abffe1,#37b89c); }
   .balance :global(svg) { position:absolute; bottom:calc(100% + 4px); left:50%; translate:-50% 0; }
+  [data-project="pearpetuals"] { background:#101410; --motion:sant-balance-lift 5s; }
+  [data-project="pearpetuals"]::before {
+    content:""; width:100%; height:68%; opacity:.65;
+    background:url('/iconos/pearpetuals-candles.svg') center/100% 100% no-repeat;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .visible[data-project="pearpetuals"]::before { animation:reveal-candles 1.6s ease-out; }
+    @keyframes reveal-candles { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+  }
   [data-project="alternative"] {
     background:linear-gradient(130deg,#19191b 54%,#ff6527 54%);
     --motion:sant-balance-lift 4s;
