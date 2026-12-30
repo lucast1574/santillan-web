@@ -48,7 +48,7 @@
     "area": "IT support",
     "name": "Business PCs",
     "title": "Business PC support",
-    "detail": "We set up workstations for each role and maintain the equipment your company already uses.",
+    "detail": "We set up and maintain your workstations. When it’s time to upgrade, you can compare used PCs and components in Peru on Alternative.",
     "prompt": "How many desktops or laptops does your company have? Tell us which systems they run and what needs setup, maintenance or replacement.",
     "tasks": [
       [

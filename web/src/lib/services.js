@@ -42,8 +42,8 @@ const services = [
   },
   {
     id: 'pc', slug: 'soporte-pcs-empresas', title: 'Soporte técnico para PCs empresariales',
-    area: 'Soporte técnico', icon: MonitorCog, name: 'PCs empresariales',
-    detail: 'Preparamos las computadoras de tu empresa para cada puesto de trabajo y mantenemos los equipos que ya usas.',
+    area: 'Soporte técnico', icon: MonitorCog, name: 'PCs empresariales', project: 'alternative',
+    detail: 'Preparamos y mantenemos los equipos de tu empresa. Si necesitas renovar una PC, en Alternative puedes comparar equipos y componentes de segunda mano en Perú.',
     prompt: '¿Cuántas PCs o laptops tiene tu empresa? Cuéntanos qué sistemas usan y si necesitan configuración, mantenimiento o renovación.',
     tasks: [
       ['Puestos nuevos', 'Instalamos Windows o Linux, controladores y las aplicaciones de cada área.'],

@@ -11,3 +11,7 @@ Instala las dependencias y genera las páginas con `npm ci && npm run build` den
 La imagen expone el puerto 8080. Vincula el dominio HTTPS y configura `PUBLIC_ORIGIN=https://santillan.pro` y `DATABASE_URL` con la URL privada de Postgres. La base permanece en un servicio separado con almacenamiento persistente.
 
 Para iniciar la primera cuenta administrativa, configura `ADMIN_EMAIL` y `ADMIN_PASSWORD_HASH_B64` con el hash bcrypt de una contraseña aleatoria codificado en base64. Los valores de inicio se pueden retirar después de crear la cuenta. El formulario público siempre crea cuentas de cliente.
+
+## Licencia
+
+El código fuente propio se distribuye bajo la [licencia MIT](LICENSE). Quedan fuera de esta licencia las marcas, los logotipos, las fotografías, las capturas de pantalla y los documentos personales, incluidos los CV y las cartas de presentación. Los materiales de terceros conservan sus respectivas licencias.
